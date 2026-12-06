@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 // Plays the doors-opening video each time the home page loads, then shows the invitation.
 // Skippable. Skipped for visitors who prefer reduced motion.
 export function HomeIntro({ children }: { children: ReactNode }) {
-  const [phase, setPhase] = useState<"loading" | "playing" | "blocked" | "done">("loading");
+  const [phase, setPhase] = useState<"loading" | "playing" | "blocked" | "ended" | "done">("loading");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
     videoRef.current?.play().catch(() => setPhase("blocked"));
   }
 
-  const showIntro = phase === "playing" || phase === "blocked";
+  const showIntro = phase === "playing" || phase === "blocked" || phase === "ended";
 
   return (
     <>
@@ -51,7 +51,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
             muted
             playsInline
             preload="auto"
-            onEnded={finish}
+            onEnded={() => setPhase("ended")}
             onError={finish}
             className="h-full w-full object-cover"
           >
@@ -68,6 +68,27 @@ export function HomeIntro({ children }: { children: ReactNode }) {
             >
               Tap to open the invitation
             </button>
+          ) : null}
+
+          {/* After the video, it holds on the last frame and the names appear over the doorway. */}
+          {phase === "ended" ? (
+            <div className="absolute inset-0 z-10 flex items-center justify-center p-6">
+              <div className="fade-up w-full max-w-xs rounded-t-[160px] rounded-b-[2rem] border border-gold/70 bg-[#fbf3e8]/90 px-6 pb-8 pt-14 text-center shadow-xl backdrop-blur-[2px]">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-maroon/80">
+                  You are cordially invited to the wedding celebration of
+                </p>
+                <p className="mt-4 font-display text-4xl italic leading-tight text-maroon">
+                  Sai <span className="text-gold">&amp;</span> Harshitha
+                </p>
+                <button
+                  type="button"
+                  onClick={finish}
+                  className="mt-8 rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition hover:bg-maroon/90"
+                >
+                  View invitation
+                </button>
+              </div>
+            </div>
           ) : null}
 
           <button
