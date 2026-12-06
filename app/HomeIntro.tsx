@@ -90,11 +90,18 @@ export function HomeIntro({ children }: { children: ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label="Wedding invitation"
-          className={`fixed inset-0 z-50 overflow-hidden bg-[#1f0f0b] bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`fixed inset-0 z-50 overflow-hidden bg-[#1f0f0b] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === "leaving" ? "-translate-y-full" : "translate-y-0"
           }`}
-          style={{ backgroundImage: "url(/prelude/intro/doorway.webp)" }}
         >
+          {/* Outside the video column: the same doorway wallpaper, blurred, filling the full width of the screen. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-cover bg-center blur-md"
+            style={{ backgroundImage: "url(/prelude/intro/doorway.webp)" }}
+          />
+          <div aria-hidden className="absolute inset-0 bg-[#1f0f0b]/10" />
+
           {/* The frame: locked to the video's own aspect ratio on wider screens, so the text and buttons
               below always line up with the doorway artwork instead of the full (wider) viewport. */}
           <div className="relative z-[1] mx-auto flex h-full w-full items-center justify-center sm:aspect-[9/16] sm:w-auto">
