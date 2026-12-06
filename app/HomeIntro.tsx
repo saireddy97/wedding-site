@@ -139,7 +139,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
                   <p className="font-display text-[12px] leading-tight tracking-[0.08em] text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
                     to the
                   </p>
-                  <p className="mt-3 font-display text-2xl font-medium not-italic leading-none text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                  <p className="mt-3 font-script text-3xl leading-none text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
                     Wedding
                   </p>
                   <div className="mt-1.5 flex w-28 items-center gap-2 text-[10px] leading-none text-gold">
