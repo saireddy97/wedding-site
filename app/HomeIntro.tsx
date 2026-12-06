@@ -73,17 +73,23 @@ export function HomeIntro({ children }: { children: ReactNode }) {
           {/* After the video, it holds on the last frame and the names appear over the doorway. */}
           {phase === "ended" ? (
             <div className="absolute inset-0 z-10 flex items-center justify-center p-6">
-              <div className="fade-up w-full max-w-xs rounded-t-[160px] rounded-b-[2rem] border-2 border-gold bg-[#fbf3e8] px-6 pb-8 pt-14 text-center shadow-2xl ring-4 ring-[#8a5a33]/40">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-maroon">
-                  You are cordially invited to the wedding celebration of
+              <div className="fade-up w-full max-w-[280px] rounded-t-[140px] rounded-b-2xl border-2 border-gold bg-[#fbf3e8] px-5 pb-6 pt-10 text-center shadow-2xl ring-4 ring-[#8a5a33]/40">
+                <p className="text-[9px] uppercase tracking-[0.2em] text-maroon">
+                  You are cordially invited
+                  <br />
+                  to the
                 </p>
-                <p className="mt-4 font-display text-5xl italic leading-tight text-maroon">
+                <p className="mt-1.5 font-display text-base italic text-maroon">
+                  Wedding Celebration
+                </p>
+                <p className="text-[9px] uppercase tracking-[0.2em] text-maroon">of</p>
+                <p className="mt-2 whitespace-nowrap font-display text-2xl italic leading-tight text-maroon">
                   Sai <span className="text-gold">&amp;</span> Harshitha
                 </p>
                 <button
                   type="button"
                   onClick={finish}
-                  className="mt-8 rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition hover:bg-maroon/90"
+                  className="mt-6 rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition hover:bg-maroon/90"
                 >
                   View invitation
                 </button>
