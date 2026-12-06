@@ -5,6 +5,7 @@
   --ink: #3a2a26;
   --maroon: #7a1f2b;
   --gold: #b8892f;
+  --blush: #f6dcd9;
 }
 
 @theme inline {
@@ -12,6 +13,7 @@
   --color-ink: var(--ink);
   --color-maroon: var(--maroon);
   --color-gold: var(--gold);
+  --color-blush: var(--blush);
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
 }

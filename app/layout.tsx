@@ -16,11 +16,11 @@ const body = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://saiandharshiwedding.in"),
-  title: "Sai & Harshitha | Coming Soon",
-  description: "Sai & Harshitha are getting married. Our wedding website is coming soon.",
+  title: "Sai & Harshitha | Wedding",
+  description: "Sai & Harshitha are getting married. Join us to celebrate.",
   openGraph: {
     title: "Sai & Harshitha",
-    description: "Our wedding website is coming soon.",
+    description: "Join us to celebrate Sai & Harshitha's wedding.",
     type: "website",
   },
 };
