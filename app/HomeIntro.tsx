@@ -44,7 +44,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
   return (
     <>
       {showIntro ? (
-        <div role="dialog" aria-modal="true" aria-label="Wedding invitation" className="fixed inset-0 z-50 bg-black">
+        <div role="dialog" aria-modal="true" aria-label="Wedding invitation" className="fixed inset-0 z-50 bg-[#1f0f0b]">
           <video
             ref={videoRef}
             poster="/prelude/intro/door.webp"
@@ -53,7 +53,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
             preload="auto"
             onEnded={() => setPhase("ended")}
             onError={finish}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover sm:object-contain"
           >
             {/* MP4 first for iPhones and older browsers, WebM for the rest. */}
             <source src="/prelude/intro/opening.mp4" type="video/mp4" />
@@ -73,11 +73,11 @@ export function HomeIntro({ children }: { children: ReactNode }) {
           {/* After the video, it holds on the last frame and the names appear over the doorway. */}
           {phase === "ended" ? (
             <div className="absolute inset-0 z-10 flex items-center justify-center p-6">
-              <div className="fade-up w-full max-w-xs rounded-t-[160px] rounded-b-[2rem] border border-gold/70 bg-[#fbf3e8]/90 px-6 pb-8 pt-14 text-center shadow-xl backdrop-blur-[2px]">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-maroon/80">
+              <div className="fade-up w-full max-w-xs rounded-t-[160px] rounded-b-[2rem] border-2 border-gold bg-[#fbf3e8] px-6 pb-8 pt-14 text-center shadow-2xl ring-4 ring-[#8a5a33]/40">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-maroon">
                   You are cordially invited to the wedding celebration of
                 </p>
-                <p className="mt-4 font-display text-4xl italic leading-tight text-maroon">
+                <p className="mt-4 font-display text-5xl italic leading-tight text-maroon">
                   Sai <span className="text-gold">&amp;</span> Harshitha
                 </p>
                 <button
