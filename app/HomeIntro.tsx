@@ -138,7 +138,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
                     <br />
                     to the Wedding Celebration of
                   </p>
-                  <p className="mt-3 whitespace-nowrap font-display text-3xl italic leading-tight text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                  <p className="relative -top-6 mt-3 whitespace-nowrap font-display text-3xl italic leading-tight text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
                     Sai <span className="text-gold">&amp;</span> Harshitha
                   </p>
                 </div>
