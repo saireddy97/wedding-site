@@ -1,10 +1,7 @@
-import Link from "next/link";
 import { HomeIntro } from "./HomeIntro";
-import { Countdown, ShareButtons } from "./HomeExtras";
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { formatDate } from "./events/event-parts";
 
-const SITE_URL = "https://saiandharshiwedding.in";
 const TIME_ZONE = "+05:30";
 const DEFAULT_DURATION_HOURS = 3;
 
@@ -57,7 +54,7 @@ function Ornament() {
 
 function FamilyCard({ title }: { title: string }) {
   return (
-    <div className="rounded-t-full rounded-b-2xl border border-gold/60 bg-[#fbe7e4] px-4 pb-8 pt-12">
+    <div className="rounded-t-full rounded-b-2xl border border-gold/60 bg-cream px-4 pb-8 pt-12">
       <p className="text-[11px] uppercase tracking-[0.25em] text-maroon/70">{title}</p>
       <p className="mt-4 font-display text-lg italic text-maroon/60">Names to be added</p>
     </div>
@@ -67,68 +64,29 @@ function FamilyCard({ title }: { title: string }) {
 export default function Home() {
   const marriage = PRELUDE_EVENTS.find((e) => e.id === "marriage");
   const publicEvents = PRELUDE_EVENTS.filter((e) => e.audience === "everyone");
-  const weddingStart = marriage ? startIso(marriage.date, marriage.time) : null;
 
   return (
     <HomeIntro>
-      <main className="min-h-screen bg-blush px-5 pb-20 pt-12 text-center text-maroon">
-        <section
-          className="-mx-5 -mt-12 bg-cover bg-center px-5 pb-12 pt-16"
-          style={{ backgroundImage: "url(/prelude/intro/doorway.webp)" }}
-        >
-          <div className="mx-auto max-w-md rounded-[2rem] border border-gold/50 bg-[#fbf3e8]/90 px-6 py-10 shadow-sm backdrop-blur-[2px]">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-maroon/70">
-              You are cordially invited to the wedding celebration of
+      <main className="min-h-screen bg-cream px-5 pb-20 pt-5 text-center text-maroon sm:px-12 sm:pt-12">
+        <section className="mx-auto w-full min-h-[calc(100svh-2.5rem)] rounded-[2rem] border border-gold/45 p-1 sm:min-h-[calc(100svh-6rem)] sm:rounded-[2.5rem]">
+          <div className="flex min-h-[calc(100svh-2.9rem)] flex-col items-center justify-center rounded-[1.7rem] border border-gold/35 px-4 py-12 sm:min-h-[calc(100svh-6.4rem)] sm:rounded-[2.2rem] sm:px-8">
+            <p className="text-xs uppercase tracking-[0.35em] text-gold sm:text-sm">
+              Save the date
             </p>
-            <h1 className="mt-6 font-display text-5xl leading-tight text-maroon sm:text-6xl">
+            <h1 className="mt-10 font-display text-5xl leading-none text-maroon sm:mt-12 sm:text-7xl lg:text-8xl">
               Sai <span className="italic text-gold">&amp;</span> Harshitha
             </h1>
             <Ornament />
+            <p className="mt-10 font-display text-2xl italic text-maroon/75 sm:mt-16 sm:text-3xl">
+              We’re getting married.
+            </p>
             {marriage ? (
-              <div className="mt-6 space-y-1 text-sm text-maroon/90">
-                <p>{formatDate(marriage.date)}</p>
+              <div className="mt-6 max-w-2xl space-y-1 text-base leading-relaxed text-maroon/80 sm:mt-8 sm:text-lg">
+                <p className="text-maroon">{formatDate(marriage.date)}</p>
                 {marriage.time ? <p>{marriage.time}</p> : null}
-                {marriage.venue ? <p className="pt-1 text-maroon/80">{marriage.venue}</p> : null}
+                {marriage.venue ? <p className="pt-2">{marriage.venue}</p> : null}
               </div>
             ) : null}
-            {weddingStart ? <Countdown target={weddingStart} /> : null}
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {marriage?.venue ? (
-                <a
-                  href={directionsUrl(marriage.venue)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-maroon/40 px-5 py-2.5 text-sm font-medium text-maroon transition hover:bg-maroon/5"
-                >
-                  Get directions
-                </a>
-              ) : null}
-              {marriage ? (
-                <a
-                  href={googleCalendarUrl("Wedding", marriage.date ?? "", marriage.time, marriage.venue) ?? "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-maroon/40 px-5 py-2.5 text-sm font-medium text-maroon transition hover:bg-maroon/5"
-                >
-                  Add to calendar
-                </a>
-              ) : null}
-            </div>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/events"
-                className="rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition hover:bg-maroon/90"
-              >
-                View events
-              </Link>
-              <Link
-                href="/prelude"
-                className="rounded-full border border-maroon/40 px-6 py-2.5 text-sm font-medium text-maroon transition hover:bg-maroon/5"
-              >
-                Games
-              </Link>
-            </div>
-            <ShareButtons url={SITE_URL} text="Join us to celebrate Sai & Harshitha's wedding." />
           </div>
         </section>
 
@@ -139,7 +97,7 @@ export default function Home() {
             {publicEvents.map((event) => {
               const calendarLink = googleCalendarUrl(event.title, event.date ?? "", event.time, event.venue);
               return (
-                <li key={event.id} className="rounded-2xl border border-gold/50 bg-[#fbf3e8] px-6 py-6">
+                <li key={event.id} className="rounded-2xl border border-gold/50 bg-cream px-6 py-6">
                   <p className="font-display text-3xl text-maroon">{event.title}</p>
                   <p className="mt-2 text-sm text-maroon/90">{formatDate(event.date)}</p>
                   {event.time ? <p className="text-sm text-maroon/90">{event.time}</p> : null}
@@ -181,14 +139,14 @@ export default function Home() {
             <FamilyCard title="Groom's family" />
             <FamilyCard title="Bride's family" />
           </div>
-          <div className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-gold/60 bg-[#fbe7e4] px-6 py-2">
+          <div className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-gold/60 bg-cream px-6 py-2">
             <span aria-hidden className="h-px w-6 bg-gold/70" />
             <p className="font-display text-lg italic text-maroon">Sharing our happiness</p>
             <span aria-hidden className="h-px w-6 bg-gold/70" />
           </div>
         </section>
 
-        <section className="mx-auto mt-16 max-w-md rounded-t-[160px] rounded-b-[2rem] border border-gold/50 bg-[#fbe7e4] px-8 pb-12 pt-20">
+        <section className="mx-auto mt-16 max-w-md rounded-t-[160px] rounded-b-[2rem] border border-gold/50 bg-cream px-8 pb-12 pt-20">
           <h2 className="font-display text-5xl italic text-maroon">Thank You</h2>
           <Ornament />
           <p className="mt-6 text-sm leading-relaxed text-maroon/80">
