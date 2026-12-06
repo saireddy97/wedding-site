@@ -70,30 +70,24 @@ export function HomeIntro({ children }: { children: ReactNode }) {
             </button>
           ) : null}
 
-          {/* After the video, it holds on the last frame and the names appear over the doorway. */}
+          {/* After the video, it holds on the last frame and the names appear directly over the doorway artwork. */}
           {phase === "ended" ? (
-            <div className="absolute inset-0 z-10 flex items-center justify-center p-6">
-              <div className="fade-up w-full max-w-[280px] rounded-t-[140px] rounded-b-2xl border-2 border-gold bg-[#fbf3e8] px-5 pb-6 pt-10 text-center shadow-2xl ring-4 ring-[#8a5a33]/40">
-                <p className="text-[9px] uppercase tracking-[0.2em] text-maroon">
-                  You are cordially invited
-                  <br />
-                  to the
-                </p>
-                <p className="mt-1.5 font-display text-base italic text-maroon">
-                  Wedding Celebration
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.2em] text-maroon">of</p>
-                <p className="mt-2 whitespace-nowrap font-display text-2xl italic leading-tight text-maroon">
-                  Sai <span className="text-gold">&amp;</span> Harshitha
-                </p>
-                <button
-                  type="button"
-                  onClick={finish}
-                  className="mt-6 rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition hover:bg-maroon/90"
-                >
-                  View invitation
-                </button>
-              </div>
+            <div className="fade-up absolute inset-0 z-10 flex flex-col items-center justify-start px-8 pt-[16%] text-center sm:pt-[13%]">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                You are cordially invited
+                <br />
+                to the Wedding Celebration of
+              </p>
+              <p className="mt-3 whitespace-nowrap font-display text-3xl italic leading-tight text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                Sai <span className="text-gold">&amp;</span> Harshitha
+              </p>
+              <button
+                type="button"
+                onClick={finish}
+                className="mt-6 rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream shadow-lg transition hover:bg-maroon/90"
+              >
+                View invitation
+              </button>
             </div>
           ) : null}
 
