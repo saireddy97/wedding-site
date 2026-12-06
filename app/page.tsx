@@ -71,12 +71,17 @@ export default function Home() {
             <FamilyCard title="Groom's family" />
             <FamilyCard title="Bride's family" />
           </div>
-          <p className="mt-8 font-display text-xl italic text-maroon/80">Sharing our happiness</p>
+          <div className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-gold/60 bg-[#fbe7e4] px-6 py-2">
+            <span aria-hidden className="h-px w-6 bg-gold/70" />
+            <p className="font-display text-lg italic text-maroon">Sharing our happiness</p>
+            <span aria-hidden className="h-px w-6 bg-gold/70" />
+          </div>
         </section>
 
-        <section className="mx-auto mt-16 max-w-md">
+        <section className="mx-auto mt-16 max-w-md rounded-t-[160px] rounded-b-[2rem] border border-gold/50 bg-[#fbe7e4] px-8 pb-12 pt-20">
           <h2 className="font-display text-5xl italic text-maroon">Thank You</h2>
-          <p className="mt-5 text-sm leading-relaxed text-maroon/80">
+          <Ornament />
+          <p className="mt-6 text-sm leading-relaxed text-maroon/80">
             Your presence and blessings will make our day complete. Thank you for being part of our story.
           </p>
           <p className="mt-8 font-display text-xl italic text-maroon">With love, Sai &amp; Harshitha</p>
