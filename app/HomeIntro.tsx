@@ -44,7 +44,13 @@ export function HomeIntro({ children }: { children: ReactNode }) {
   return (
     <>
       {showIntro ? (
-        <div role="dialog" aria-modal="true" aria-label="Wedding invitation" className="fixed inset-0 z-50 bg-[#1f0f0b]">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Wedding invitation"
+          className="fixed inset-0 z-50 bg-[#1f0f0b] bg-cover bg-center"
+          style={{ backgroundImage: "url(/prelude/intro/doorway.webp)" }}
+        >
           <video
             ref={videoRef}
             poster="/prelude/intro/door.webp"
