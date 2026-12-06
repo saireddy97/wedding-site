@@ -2,23 +2,15 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-const SEEN_KEY = "home-intro-seen";
-
-// Plays the doors-opening video once per visit, then shows the invitation.
+// Plays the doors-opening video each time the home page loads, then shows the invitation.
 // Skippable. Skipped for visitors who prefer reduced motion.
 export function HomeIntro({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"loading" | "playing" | "blocked" | "done">("loading");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {
-      seen = false;
-    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (seen || reduced) {
+    if (reduced) {
       setPhase("done");
       return;
     }
@@ -38,11 +30,6 @@ export function HomeIntro({ children }: { children: ReactNode }) {
   }, [phase]);
 
   function finish() {
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      // Storage can be blocked. The intro will simply show again next time.
-    }
     document.body.style.overflow = "";
     setPhase("done");
   }
