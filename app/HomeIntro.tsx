@@ -60,14 +60,18 @@ export function HomeIntro({ children }: { children: ReactNode }) {
         <div role="dialog" aria-modal="true" aria-label="Wedding invitation" className="fixed inset-0 z-50 bg-black">
           <video
             ref={videoRef}
-            src="/prelude/intro/opening.webm"
             poster="/prelude/intro/door.webp"
             muted
             playsInline
             preload="auto"
             onEnded={finish}
+            onError={finish}
             className="h-full w-full object-cover"
-          />
+          >
+            {/* MP4 first for iPhones and older browsers, WebM for the rest. */}
+            <source src="/prelude/intro/opening.mp4" type="video/mp4" />
+            <source src="/prelude/intro/opening.webm" type="video/webm" />
+          </video>
 
           {phase === "blocked" ? (
             <button
