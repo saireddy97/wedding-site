@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Allura, Cormorant_Garamond, Inter } from "next/font/google";
+import { Alex_Brush, Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -9,10 +9,10 @@ const display = Cormorant_Garamond({
   variable: "--font-cormorant",
 });
 
-const script = Allura({
+const script = Alex_Brush({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-allura",
+  variable: "--font-alex-brush",
 });
 
 const body = Inter({
