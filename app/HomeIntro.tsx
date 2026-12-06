@@ -132,22 +132,22 @@ export function HomeIntro({ children }: { children: ReactNode }) {
 
               {/* After the video, names appear over its final frame. */}
               {phase === "ended" || phase === "leaving" ? (
-                <div className="fade-up absolute inset-x-0 top-[35%] flex flex-col items-center px-4 text-center md:px-8">
-                  <p className="font-display text-[11px] leading-tight tracking-[0.08em] text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                <div className="fade-up absolute inset-x-0 top-[32%] flex flex-col items-center px-4 text-center md:px-8">
+                  <p className="font-display text-[12px] leading-tight tracking-[0.08em] text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
                     You are cordially invited
                   </p>
-                  <p className="font-display text-[11px] leading-tight tracking-[0.08em] text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                  <p className="font-display text-[12px] leading-tight tracking-[0.08em] text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
                     to the
                   </p>
-                  <p className="mt-1.5 font-display text-2xl italic leading-none text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
-                    Wedding Celebration
+                  <p className="mt-3 font-display text-2xl font-medium not-italic leading-none text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                    Wedding
                   </p>
                   <div className="mt-1.5 flex w-28 items-center gap-2 text-[10px] leading-none text-gold">
                     <span className="h-px flex-1 bg-gold" />
                     <span>of</span>
                     <span className="h-px flex-1 bg-gold" />
                   </div>
-                  <p className="mt-1 font-display text-3xl italic leading-none text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
+                  <p className="mt-3 font-display text-3xl italic leading-none text-maroon [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">
                     Sai
                   </p>
                   <p className="font-display text-xl italic leading-none text-gold">&amp;</p>
