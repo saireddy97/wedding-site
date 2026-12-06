@@ -3,19 +3,6 @@ import { HomeIntro } from "./HomeIntro";
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { formatDate } from "./events/event-parts";
 
-// Small lamp and temple-line drawing, drawn here in code.
-function Lamp() {
-  return (
-    <svg viewBox="0 0 120 90" className="mx-auto h-20 w-28" aria-hidden>
-      <path d="M26 58 H94 Q92 74 60 76 Q28 74 26 58 Z" fill="#b8892f" />
-      <rect x="54" y="42" width="12" height="16" fill="#b8892f" />
-      <path d="M60 14 C68 24 68 32 60 40 C52 32 52 24 60 14 Z" fill="#e8a33d" />
-      <path d="M60 22 C64 28 64 33 60 37 C56 33 56 28 60 22 Z" fill="#fff3c4" />
-      <path d="M8 84 Q60 70 112 84" fill="none" stroke="#b8892f" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
 function Ornament() {
   return (
     <div aria-hidden className="mx-auto mt-6 flex items-center justify-center gap-3">
@@ -41,9 +28,11 @@ export default function Home() {
   return (
     <HomeIntro>
       <main className="min-h-screen bg-blush px-5 pb-20 pt-12 text-center text-maroon">
-        <section className="mx-auto max-w-md">
-          <Lamp />
-          <div className="rounded-[2rem] border border-gold/50 bg-[#fbe7e4] px-6 py-10 shadow-sm">
+        <section
+          className="-mx-5 -mt-12 bg-cover bg-center px-5 pb-12 pt-16"
+          style={{ backgroundImage: "url(/prelude/intro/doorway.webp)" }}
+        >
+          <div className="mx-auto max-w-md rounded-[2rem] border border-gold/50 bg-[#fbf3e8]/90 px-6 py-10 shadow-sm backdrop-blur-[2px]">
             <p className="text-[11px] uppercase tracking-[0.3em] text-maroon/70">
               You are cordially invited to the wedding celebration of
             </p>
