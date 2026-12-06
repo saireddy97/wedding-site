@@ -1,7 +1,49 @@
 import Link from "next/link";
 import { HomeIntro } from "./HomeIntro";
+import { Countdown, ShareButtons } from "./HomeExtras";
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { formatDate } from "./events/event-parts";
+
+const SITE_URL = "https://saiandharshiwedding.in";
+const TIME_ZONE = "+05:30";
+const DEFAULT_DURATION_HOURS = 3;
+
+// Start time as an ISO string with the IST offset, e.g. "2027-02-21T10:30:00+05:30".
+// Returns null when the date or time isn't in a form we can read (for example "10:30 AM" is fine, "morning" is not).
+function startIso(date: string | null, time: string): string | null {
+  if (!date) return null;
+  const match = time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return null;
+  let hour = Number(match[1]) % 12;
+  if (match[3].toUpperCase() === "PM") hour += 12;
+  return `${date}T${String(hour).padStart(2, "0")}:${match[2]}:00${TIME_ZONE}`;
+}
+
+// Start and end as UTC basic format, for calendar links.
+function calendarDates(date: string | null, time: string): string | null {
+  const iso = startIso(date, time);
+  if (!iso) return null;
+  const start = new Date(iso);
+  const end = new Date(start.getTime() + DEFAULT_DURATION_HOURS * 3_600_000);
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  return `${fmt(start)}/${fmt(end)}`;
+}
+
+function googleCalendarUrl(title: string, date: string | null, time: string, venue: string): string | null {
+  const dates = calendarDates(date, time);
+  if (!dates) return null;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${title} | Sai & Harshitha`,
+    dates,
+    location: venue,
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function directionsUrl(venue: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`;
+}
 
 function Ornament() {
   return (
@@ -24,6 +66,8 @@ function FamilyCard({ title }: { title: string }) {
 
 export default function Home() {
   const marriage = PRELUDE_EVENTS.find((e) => e.id === "marriage");
+  const publicEvents = PRELUDE_EVENTS.filter((e) => e.audience === "everyone");
+  const weddingStart = marriage ? startIso(marriage.date, marriage.time) : null;
 
   return (
     <HomeIntro>
@@ -47,7 +91,30 @@ export default function Home() {
                 {marriage.venue ? <p className="pt-1 text-maroon/80">{marriage.venue}</p> : null}
               </div>
             ) : null}
+            {weddingStart ? <Countdown target={weddingStart} /> : null}
             <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {marriage?.venue ? (
+                <a
+                  href={directionsUrl(marriage.venue)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-maroon/40 px-5 py-2.5 text-sm font-medium text-maroon transition hover:bg-maroon/5"
+                >
+                  Get directions
+                </a>
+              ) : null}
+              {marriage ? (
+                <a
+                  href={googleCalendarUrl("Wedding", marriage.date ?? "", marriage.time, marriage.venue) ?? "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-maroon/40 px-5 py-2.5 text-sm font-medium text-maroon transition hover:bg-maroon/5"
+                >
+                  Add to calendar
+                </a>
+              ) : null}
+            </div>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/events"
                 className="rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition hover:bg-maroon/90"
@@ -61,7 +128,50 @@ export default function Home() {
                 Games
               </Link>
             </div>
+            <ShareButtons url={SITE_URL} text="Join us to celebrate Sai & Harshitha's wedding." />
           </div>
+        </section>
+
+        <section className="mx-auto mt-16 max-w-md">
+          <h2 className="font-display text-4xl text-maroon">Schedule</h2>
+          <Ornament />
+          <ol className="mt-8 space-y-4">
+            {publicEvents.map((event) => {
+              const calendarLink = googleCalendarUrl(event.title, event.date ?? "", event.time, event.venue);
+              return (
+                <li key={event.id} className="rounded-2xl border border-gold/50 bg-[#fbf3e8] px-6 py-6">
+                  <p className="font-display text-3xl text-maroon">{event.title}</p>
+                  <p className="mt-2 text-sm text-maroon/90">{formatDate(event.date)}</p>
+                  {event.time ? <p className="text-sm text-maroon/90">{event.time}</p> : null}
+                  {event.venue ? <p className="mt-2 text-sm text-maroon/80">{event.venue}</p> : null}
+                  {event.venue || calendarLink ? (
+                    <div className="mt-4 flex flex-wrap justify-center gap-3">
+                      {event.venue ? (
+                        <a
+                          href={directionsUrl(event.venue)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-medium uppercase tracking-wider text-maroon underline underline-offset-4"
+                        >
+                          Directions
+                        </a>
+                      ) : null}
+                      {calendarLink ? (
+                        <a
+                          href={calendarLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-medium uppercase tracking-wider text-maroon underline underline-offset-4"
+                        >
+                          Add to calendar
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
         <section className="mx-auto mt-16 max-w-md">
