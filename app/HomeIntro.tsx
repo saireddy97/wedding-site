@@ -94,17 +94,16 @@ export function HomeIntro({ children }: { children: ReactNode }) {
             phase === "leaving" ? "-translate-y-full" : "translate-y-0"
           }`}
         >
-          {/* Outside the video column: the same doorway wallpaper, blurred, filling the full width of the screen. */}
+          {/* The doorway wallpaper fills the full screen, sharp, as in the reference. */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-cover bg-center blur-md"
+            className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: "url(/prelude/intro/doorway.webp)" }}
           />
-          <div aria-hidden className="absolute inset-0 bg-[#1f0f0b]/10" />
 
           {/* The frame: locked to the video's own aspect ratio on wider screens, so the text and buttons
               below always line up with the doorway artwork instead of the full (wider) viewport. */}
-          <div className="relative z-[1] mx-auto flex h-full w-full items-center justify-center sm:aspect-[9/16] sm:w-auto">
+          <div className="relative z-[1] mx-auto flex h-full w-full items-center justify-center sm:aspect-[9/16] sm:w-auto sm:shadow-[0_0_90px_40px_rgba(246,220,217,0.55)]">
             <video
               ref={videoRef}
               poster="/prelude/intro/door.webp"
