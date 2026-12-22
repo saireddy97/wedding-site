@@ -27,6 +27,13 @@
   object-position: center 26%;
 }
 
+@media (min-width: 768px) {
+  .photo {
+    /* Neutralize the pale gray studio backdrop before compositing it onto ivory. */
+    filter: brightness(1.06);
+  }
+}
+
 .names {
   font-size: clamp(3.5rem, 7.7vw, 8rem);
   font-weight: 500;
