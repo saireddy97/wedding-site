@@ -50,6 +50,7 @@
 }
 
 .row {
+  --marker-position: 44%;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail) minmax(0, 1fr);
@@ -69,15 +70,15 @@
 }
 
 .row::before { inset: 0 auto 0 50%; width: 1px; }
-.row:first-child::before { top: 50%; }
-.row:last-child::before { bottom: 50%; }
-.row::after { top: 50%; right: 50%; width: calc(var(--rail) / 2 + .2rem); height: 1px; }
+.row:first-child::before { top: var(--marker-position); }
+.row:last-child::before { bottom: calc(100% - var(--marker-position)); }
+.row::after { top: var(--marker-position); right: 50%; width: calc(var(--rail) / 2 + .7rem); height: 1px; }
 .row:nth-child(even)::after { right: auto; left: 50%; }
 
 .marker {
   position: absolute;
   z-index: 1;
-  top: 50%;
+  top: var(--marker-position);
   left: 50%;
   transform: translate(-50%, -50%) rotate(45deg);
   border: 1px solid var(--schedule-paper);
@@ -91,7 +92,7 @@
   align-items: start;
   justify-self: end;
   width: min(100%, var(--tile));
-  aspect-ratio: 1;
+  aspect-ratio: 560 / 626;
   padding: 0;
   border: 0;
   border-radius: 48%;
@@ -139,12 +140,10 @@
   text-align: center;
 }
 
-.ceremonyArt {
-  position: absolute;
-  inset: 23% 0 auto;
+.illustration {
+  display: block;
   width: 100%;
-  height: 84%;
-  object-fit: contain;
+  height: auto;
 }
 
 .monogram { width: 40%; height: auto; margin: 38% auto 0; }

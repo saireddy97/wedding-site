@@ -6,11 +6,11 @@ import { ScheduleInvitation } from "./ScheduleInvitation";
 import styles from "./wedding-schedule.module.css";
 
 const ceremonyArt: Record<string, string> = {
-  haldi: "/prelude/haldi-cutout.webp",
-  sangeet: "/prelude/sangeet-cutout.webp",
-  pellikoduku: "/prelude/pellikoduku-medallion.webp",
-  pellikuturu: "/prelude/pellikuturu-medallion.webp",
-  marriage: "/prelude/marriage-medallion.webp",
+  haldi: "/prelude/haldi-illustrated.webp",
+  sangeet: "/prelude/sangeet-illustrated.webp",
+  pellikoduku: "/prelude/pellikoduku-illustrated.webp",
+  pellikuturu: "/prelude/pellikuturu-illustrated.webp",
+  marriage: "/prelude/marriage-illustrated.webp",
 };
 
 export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] }) {
@@ -26,16 +26,25 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
           {events.map((event) => {
             const art = ceremonyArt[event.id];
             const invite = INVITE_IMAGES[event.id];
-            const illustration = (
+            const illustration = art ? (
+              <Image
+                src={art}
+                alt=""
+                width={560}
+                height={626}
+                sizes="(max-width: 639px) 43vw, 304px"
+                className={styles.illustration}
+              />
+            ) : (
               <span className={styles.medallion} aria-hidden="true">
                 <span className={`font-script ${styles.ceremonyName}`}>{event.title}</span>
                 <Image
-                  src={art ?? "/wedding-monogram.png"}
+                  src="/wedding-monogram.png"
                   alt=""
                   width={560}
                   height={560}
                   sizes="(max-width: 639px) 42vw, 280px"
-                  className={art ? styles.ceremonyArt : styles.monogram}
+                  className={styles.monogram}
                 />
               </span>
             );
