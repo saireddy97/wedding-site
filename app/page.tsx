@@ -1,5 +1,6 @@
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { formatDate } from "./events/event-parts";
+import { CoupleHero } from "./CoupleHero";
 
 const TIME_ZONE = "+05:30";
 const DEFAULT_DURATION_HOURS = 3;
@@ -65,30 +66,10 @@ export default function Home() {
   const publicEvents = PRELUDE_EVENTS.filter((e) => e.audience === "everyone");
 
   return (
-    <main className="min-h-screen bg-cream px-5 pb-20 pt-5 text-center text-maroon sm:px-12 sm:pt-12">
-      <section className="mx-auto w-full min-h-[calc(100svh-2.5rem)] rounded-[2rem] border border-gold/45 p-1 sm:min-h-[calc(100svh-6rem)] sm:rounded-[2.5rem]">
-        <div className="flex min-h-[calc(100svh-2.9rem)] flex-col items-center justify-center rounded-[1.7rem] border border-gold/35 px-4 py-12 sm:min-h-[calc(100svh-6.4rem)] sm:rounded-[2.2rem] sm:px-8">
-          <p className="text-xs uppercase tracking-[0.35em] text-gold sm:text-sm">
-            Save the date
-          </p>
-          <h1 className="mt-10 font-display text-5xl leading-none text-maroon sm:mt-12 sm:text-7xl lg:text-8xl">
-            Sai <span className="italic text-gold">&amp;</span> Harshitha
-          </h1>
-          <Ornament />
-          <p className="mt-10 font-display text-2xl italic text-maroon/75 sm:mt-16 sm:text-3xl">
-            We’re getting married.
-          </p>
-          {marriage ? (
-            <div className="mt-6 max-w-2xl space-y-1 text-base leading-relaxed text-maroon/80 sm:mt-8 sm:text-lg">
-              <p className="text-maroon">{formatDate(marriage.date)}</p>
-              {marriage.time ? <p>{marriage.time}</p> : null}
-              {marriage.venue ? <p className="pt-2">{marriage.venue}</p> : null}
-            </div>
-          ) : null}
-        </div>
-      </section>
+    <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
+      <CoupleHero date={marriage?.date} />
 
-      <section className="mx-auto mt-16 max-w-md">
+      <section className="mx-auto mt-16 w-[calc(100%-2.5rem)] max-w-md">
         <h2 className="font-display text-4xl text-maroon">Schedule</h2>
         <Ornament />
         <ol className="mt-8 space-y-4">
@@ -130,7 +111,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="mx-auto mt-16 max-w-md">
+      <section className="mx-auto mt-16 w-[calc(100%-2.5rem)] max-w-md">
         <h2 className="font-display text-4xl text-maroon">Our Families</h2>
         <Ornament />
         <div className="mt-8 grid grid-cols-2 gap-4">
@@ -144,7 +125,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-md rounded-t-[160px] rounded-b-[2rem] border border-gold/50 bg-cream px-8 pb-12 pt-20">
+      <section className="mx-auto mt-16 w-[calc(100%-2.5rem)] max-w-md rounded-t-[160px] rounded-b-[2rem] border border-gold/50 bg-cream px-8 pb-12 pt-20">
         <h2 className="font-display text-5xl italic text-maroon">Thank You</h2>
         <Ornament />
         <p className="mt-6 text-sm leading-relaxed text-maroon/80">
