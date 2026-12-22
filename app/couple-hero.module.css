@@ -1,42 +1,42 @@
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  align-items: end;
-  min-height: max(28rem, calc(100svh - var(--home-header-height, 0px)));
-  padding: 4rem 1.25rem clamp(2.5rem, 8svh, 5.25rem);
-  background: #3d3932;
-  color: #fff6e9;
-  text-align: center;
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  grid-template-areas: "copy portrait";
+  min-height: clamp(33rem, calc(100svh - var(--home-header-height, 0px)), 56rem);
+  background: #f3efed;
+  color: #35242a;
 }
 
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(to bottom, rgb(18 14 11 / .06) 22%, rgb(18 14 11 / .34) 52%, rgb(18 14 11 / .82) 100%);
-  content: "";
+.copy {
+  grid-area: copy;
+  align-self: center;
+  padding: 4rem 1rem 4rem clamp(2rem, 8vw, 10rem);
+  text-align: left;
+}
+
+.portrait {
+  grid-area: portrait;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, #000 13%);
 }
 
 .photo {
-  z-index: -2;
   object-fit: cover;
-  object-position: 28% 20%;
+  object-position: center 26%;
 }
 
 .names {
-  font-size: clamp(3.35rem, 10vw, 8rem);
+  font-size: clamp(3.5rem, 7.7vw, 8rem);
   font-weight: 500;
-  line-height: .92;
+  line-height: .9;
   letter-spacing: -.035em;
-  text-wrap: balance;
-  text-shadow: 0 2px 28px rgb(17 11 7 / .44);
 }
 
-.names i { font-weight: 400; }
+.names i { color: #83434f; font-weight: 400; }
+.names span { display: block; }
 
 .date {
-  font-size: .65rem;
+  font-size: .72rem;
   font-weight: 600;
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -52,4 +52,33 @@
   font-size: .82rem;
   text-decoration: underline;
   text-underline-offset: .35em;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "portrait" "copy";
+    min-height: 0;
+  }
+
+  .portrait {
+    min-height: clamp(20rem, 111vw, 36rem);
+    mask-image: linear-gradient(to bottom, #000 64%, rgb(0 0 0 / .72) 80%, transparent);
+  }
+
+  .copy {
+    position: relative;
+    z-index: 1;
+    margin-top: -1.5rem;
+    padding: 0 1rem 2.75rem;
+    text-align: center;
+  }
+
+  .names {
+    font-size: clamp(2.65rem, 12.25vw, 4.5rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .names span { display: inline; }
 }
