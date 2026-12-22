@@ -33,7 +33,7 @@ export function CoupleHero({ date, time }: { date?: string | null; time?: string
       </div>
       <div className={styles.portrait}>
         <Image
-          src="/engagement-portrait.webp"
+          src="/wedding-portrait.webp"
           alt="Sai and Harshitha at their engagement"
           fill
           priority
