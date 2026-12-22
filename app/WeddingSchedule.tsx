@@ -6,8 +6,8 @@ import { ScheduleInvitation } from "./ScheduleInvitation";
 import styles from "./wedding-schedule.module.css";
 
 const ceremonyArt: Record<string, string> = {
-  haldi: "/prelude/haldi-medallion.webp",
-  sangeet: "/prelude/sangeet-medallion.webp",
+  haldi: "/prelude/haldi-cutout.webp",
+  sangeet: "/prelude/sangeet-cutout.webp",
   pellikoduku: "/prelude/pellikoduku-medallion.webp",
   pellikuturu: "/prelude/pellikuturu-medallion.webp",
   marriage: "/prelude/marriage-medallion.webp",
