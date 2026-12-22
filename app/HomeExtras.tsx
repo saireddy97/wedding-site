@@ -1,40 +1,43 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import styles from "./couple-hero.module.css";
 
-// Countdown to the wedding. Renders nothing until mounted, so the server and browser HTML match.
 export function Countdown({ target }: { target: string }) {
-  const [now, setNow] = useState<number | null>(null);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const deadline = Date.parse(target);
 
   useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
+    const update = () => {
+      const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (seconds === 0) clearInterval(id);
+    };
+    const id = setInterval(update, 1000);
+    update();
     return () => clearInterval(id);
-  }, []);
+  }, [deadline]);
 
-  if (now === null) return <div className="h-20" aria-hidden />;
-
-  const diff = Math.max(0, new Date(target).getTime() - now);
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  const seconds = Math.floor((diff % 60_000) / 1000);
-
+  const seconds = remaining ?? 0;
   const units = [
-    { label: "Days", value: days },
-    { label: "Hours", value: hours },
-    { label: "Minutes", value: minutes },
-    { label: "Seconds", value: seconds },
+    { label: "Days", value: Math.floor(seconds / 86_400) },
+    { label: "Hours", value: Math.floor(seconds / 3_600) % 24 },
+    { label: "Minutes", value: Math.floor(seconds / 60) % 60 },
+    { label: "Seconds", value: seconds % 60 },
   ];
 
   return (
-    <div className="mt-8 grid grid-cols-4 gap-2" aria-label={`${days} days until the wedding`}>
-      {units.map((u) => (
-        <div key={u.label} className="rounded-xl border border-gold/50 bg-[#fbf3e8] py-3">
-          <p className="font-display text-3xl leading-none text-maroon">{String(u.value).padStart(2, "0")}</p>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-maroon/70">{u.label}</p>
-        </div>
-      ))}
+    <div role="timer" aria-label="Time until the wedding">
+      {remaining === 0 ? <p className={styles.countdownComplete}>The wedding day is here</p> : (
+        <dl className={styles.clock}>
+          {units.map(({ label, value }) => (
+            <div key={label} className={styles.unit}>
+              <dt>{label}</dt>
+              <dd className="font-display">{remaining === null ? "–" : String(value).padStart(2, "0")}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   );
 }

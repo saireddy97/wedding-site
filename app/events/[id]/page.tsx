@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PRELUDE_EVENTS } from "../../../lib/prelude-events";
 import { EventBanner, EventExtras, INVITE_IMAGES, InviteImage } from "../event-parts";
+import { WeddingHeader } from "../../WeddingHeader";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -32,51 +33,54 @@ export default async function EventPage({ params, searchParams }: Props) {
   const slide = from === "prev" ? "page-in-left" : "page-in-right";
 
   return (
-    <main className={`${slide} mx-auto max-w-md px-4 pb-16 pt-6 sm:max-w-lg sm:px-6`}>
-      <Link href="/events" className="text-sm text-maroon underline-offset-2 hover:underline">
-        ← All events
-      </Link>
+    <>
+      <WeddingHeader current="events" />
+      <main className={`${slide} mx-auto max-w-md px-4 pb-16 pt-6 sm:max-w-lg sm:px-6`}>
+        <Link href="/events" className="text-sm text-maroon underline-offset-2 hover:underline">
+          ← All events
+        </Link>
 
-      <div className="rise-in mt-4" style={{ animationDelay: "0.15s" }}>
-        {INVITE_IMAGES[event.id] ? (
-          <InviteImage invite={INVITE_IMAGES[event.id]} title={event.title} />
-        ) : (
-          <>
-            <EventBanner event={event} />
-            <h1 className="font-display text-4xl text-maroon sm:text-5xl">{event.title}</h1>
-          </>
-        )}
-      </div>
+        <div className="rise-in mt-4" style={{ animationDelay: "0.15s" }}>
+          {INVITE_IMAGES[event.id] ? (
+            <InviteImage invite={INVITE_IMAGES[event.id]} title={event.title} />
+          ) : (
+            <>
+              <EventBanner event={event} />
+              <h1 className="font-display text-4xl text-maroon sm:text-5xl">{event.title}</h1>
+            </>
+          )}
+        </div>
 
-      <div className="rise-in mt-6" style={{ animationDelay: "0.35s" }}>
-        <EventExtras event={event} />
-      </div>
+        <div className="rise-in mt-6" style={{ animationDelay: "0.35s" }}>
+          <EventExtras event={event} />
+        </div>
 
-      <nav
-        aria-label="Other events"
-        className="mt-10 flex items-center justify-between gap-4 border-t border-gold/30 pt-6 text-sm"
-      >
-        {prev ? (
-          <Link
-            href={`/events/${prev.id}?from=prev`}
-            className="text-maroon underline-offset-2 hover:underline"
-          >
-            ← {prev.title}
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/events/${next.id}?from=next`}
-            className="ml-auto text-maroon underline-offset-2 hover:underline"
-          >
-            {next.title} →
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
-    </main>
+        <nav
+          aria-label="Other events"
+          className="mt-10 flex items-center justify-between gap-4 border-t border-gold/30 pt-6 text-sm"
+        >
+          {prev ? (
+            <Link
+              href={`/events/${prev.id}?from=prev`}
+              className="text-maroon underline-offset-2 hover:underline"
+            >
+              ← {prev.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link
+              href={`/events/${next.id}?from=next`}
+              className="ml-auto text-maroon underline-offset-2 hover:underline"
+            >
+              {next.title} →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      </main>
+    </>
   );
 }

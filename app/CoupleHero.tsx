@@ -1,15 +1,35 @@
 import Image from "next/image";
+import { ceremonyStart } from "../lib/wedding-time";
 import { formatDate } from "./events/event-parts";
+import { Countdown } from "./HomeExtras";
 import styles from "./couple-hero.module.css";
 
-export function CoupleHero({ date }: { date?: string | null }) {
+export function CoupleHero({ date, time }: { date?: string | null; time?: string }) {
+  const start = ceremonyStart(date, time);
+  const clockTime = start?.toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+
   return (
     <section className={styles.hero} aria-labelledby="couple-names">
       <div className={styles.copy}>
         <h1 id="couple-names" className={`${styles.names} font-display`}>
           Sai <i>&amp;</i>{" "}<span>Harshitha</span>
         </h1>
-        {date ? <p className={`${styles.date} mt-5`}>{formatDate(date)}</p> : null}
+        {date ? (
+          <time className={styles.date} dateTime={start?.toISOString() ?? date}>
+            {formatDate(date)}
+            {clockTime ? ` · ${clockTime} IST` : null}
+          </time>
+        ) : null}
+        {start ? (
+          <div className={styles.countdown}>
+            <Countdown target={start.toISOString()} />
+          </div>
+        ) : null}
       </div>
       <div className={styles.portrait}>
         <Image
