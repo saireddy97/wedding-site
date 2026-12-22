@@ -1,7 +1,6 @@
 import type { PreludeEvent } from "./prelude-types";
 
-// The pre-wedding events. They live in the code, not the database.
-// To change an event, edit this list and deploy.
+// The default wedding dates, times, locations, and display order.
 //   audience "everyone": shown to every visitor.
 //   audience "guests":   shown only after a guest signs in with a number on the list.
 //   date: YYYY-MM-DD, or null to show "Date to be announced".
@@ -11,31 +10,31 @@ const EVENTS: PreludeEvent[] = [
     id: "haldi",
     title: "Haldi",
     date: "2027-02-15",
-    time: "",
+    time: "9:00 AM",
     venue: "",
     details: "",
     dressCode: "",
     locationUrl: "",
-    audience: "guests",
-    sortOrder: 2,
+    audience: "everyone",
+    sortOrder: 1,
   },
   {
     id: "sangeet",
     title: "Sangeet",
     date: "2027-02-14",
-    time: "",
+    time: "6:00 PM",
     venue: "",
     details: "",
     dressCode: "",
     locationUrl: "",
-    audience: "guests",
-    sortOrder: 1,
+    audience: "everyone",
+    sortOrder: 2,
   },
   {
     id: "pellikuturu",
     title: "Pellikuturu",
     date: "2027-02-20",
-    time: "",
+    time: "10:00 AM",
     venue: "Shapur Nagar, Hyderabad",
     details: "",
     dressCode: "",
@@ -47,7 +46,7 @@ const EVENTS: PreludeEvent[] = [
     id: "pellikoduku",
     title: "Pellikoduku",
     date: "2027-02-20",
-    time: "",
+    time: "10:00 AM",
     venue: "Indugupalli, NTR District, Andhra Pradesh",
     details: "",
     dressCode: "",
