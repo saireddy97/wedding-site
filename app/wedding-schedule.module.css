@@ -69,15 +69,15 @@
 }
 
 .row::before { inset: 0 auto 0 50%; width: 1px; }
-.row:first-child::before { top: 46%; }
-.row:last-child::before { bottom: 54%; }
-.row::after { top: 46%; right: 50%; width: calc(var(--rail) / 2 + .2rem); height: 1px; }
+.row:first-child::before { top: 50%; }
+.row:last-child::before { bottom: 50%; }
+.row::after { top: 50%; right: 50%; width: calc(var(--rail) / 2 + .2rem); height: 1px; }
 .row:nth-child(even)::after { right: auto; left: 50%; }
 
 .marker {
   position: absolute;
   z-index: 1;
-  top: 46%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(45deg);
   border: 1px solid var(--schedule-paper);
@@ -91,7 +91,7 @@
   align-items: start;
   justify-self: end;
   width: min(100%, var(--tile));
-  aspect-ratio: 1 / 1.12;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   border-radius: 48%;
@@ -109,19 +109,12 @@
   outline-offset: 4px;
 }
 
-.referenceArt {
-  display: block;
-  width: 100%;
-  height: auto;
-  mix-blend-mode: multiply;
-}
-
 .medallion {
   position: relative;
   display: block;
-  width: 94%;
+  width: 96%;
   aspect-ratio: 1;
-  margin: 1% auto 0;
+  margin-inline: auto;
   border: 1px solid #b38481;
   border-radius: 50%;
   background: #f2dcd5;
@@ -148,9 +141,10 @@
 
 .ceremonyArt {
   position: absolute;
-  inset: 25% 4% auto;
-  width: 92%;
-  height: auto;
+  inset: 23% 0 auto;
+  width: 100%;
+  height: 84%;
+  object-fit: contain;
 }
 
 .monogram { width: 40%; height: auto; margin: 38% auto 0; }

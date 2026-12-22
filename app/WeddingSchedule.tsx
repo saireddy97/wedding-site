@@ -5,15 +5,12 @@ import { formatDate, INVITE_IMAGES } from "./events/event-parts";
 import { ScheduleInvitation } from "./ScheduleInvitation";
 import styles from "./wedding-schedule.module.css";
 
-const referenceArt: Record<string, { src: string; width: number; height: number }> = {
-  haldi: { src: "/prelude/haldi-timeline.webp", width: 320, height: 334 },
-  sangeet: { src: "/prelude/sangeet-timeline.webp", width: 319, height: 344 },
-  marriage: { src: "/prelude/marriage-timeline.webp", width: 319, height: 357 },
-};
-
 const ceremonyArt: Record<string, string> = {
-  pellikoduku: "/prelude/pellikoduku-timeline.webp",
-  pellikuturu: "/prelude/pellikuturu-timeline.webp",
+  haldi: "/prelude/haldi-medallion.webp",
+  sangeet: "/prelude/sangeet-medallion.webp",
+  pellikoduku: "/prelude/pellikoduku-medallion.webp",
+  pellikuturu: "/prelude/pellikuturu-medallion.webp",
+  marriage: "/prelude/marriage-medallion.webp",
 };
 
 export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] }) {
@@ -27,12 +24,9 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
       {events.length ? (
         <ol role="list" className={styles.timeline}>
           {events.map((event) => {
-            const reference = referenceArt[event.id];
             const art = ceremonyArt[event.id];
             const invite = INVITE_IMAGES[event.id];
-            const illustration = reference ? (
-              <Image {...reference} alt="" sizes="(max-width: 639px) 46vw, 304px" className={styles.referenceArt} />
-            ) : (
+            const illustration = (
               <span className={styles.medallion} aria-hidden="true">
                 <span className={`font-script ${styles.ceremonyName}`}>{event.title}</span>
                 <Image
