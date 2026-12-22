@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { formatDate } from "./events/event-parts";
 import styles from "./couple-hero.module.css";
 
@@ -11,7 +10,6 @@ export function CoupleHero({ date }: { date?: string | null }) {
           Sai <i>&amp;</i>{" "}<span>Harshitha</span>
         </h1>
         {date ? <p className={`${styles.date} mt-5`}>{formatDate(date)}</p> : null}
-        <Link href="/events" className={styles.link}>Explore the celebrations <span aria-hidden="true">→</span></Link>
       </div>
       <div className={styles.portrait}>
         <Image
