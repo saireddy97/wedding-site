@@ -1,71 +1,72 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PreludeEvent } from "../lib/prelude-types";
-import { eventCalendarUrl, eventDirectionsUrl } from "../lib/wedding-links";
-import { ceremonyStart } from "../lib/wedding-time";
 import { formatDate, INVITE_IMAGES } from "./events/event-parts";
+import { ScheduleInvitation } from "./ScheduleInvitation";
 import styles from "./wedding-schedule.module.css";
 
-const scheduleArt: Record<string, string> = {
-  haldi: "/prelude/haldi-schedule.webp",
-  sangeet: "/prelude/sangeet-schedule.webp",
-  pellikoduku: "/prelude/pellikoduku-schedule.webp",
-  pellikuturu: "/prelude/pellikuturu-schedule.webp",
-  marriage: "/prelude/marriage-schedule.webp",
+const referenceArt: Record<string, { src: string; width: number; height: number }> = {
+  haldi: { src: "/prelude/haldi-timeline.webp", width: 320, height: 334 },
+  sangeet: { src: "/prelude/sangeet-timeline.webp", width: 319, height: 344 },
+  marriage: { src: "/prelude/marriage-timeline.webp", width: 319, height: 357 },
 };
 
-export function WeddingSchedule({ events, welcome }: {
-  events: readonly PreludeEvent[];
-  welcome?: string;
-}) {
+const ceremonyArt: Record<string, string> = {
+  pellikoduku: "/prelude/pellikoduku-timeline.webp",
+  pellikuturu: "/prelude/pellikuturu-timeline.webp",
+};
+
+export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] }) {
   return (
     <section className={styles.schedule} aria-labelledby="wedding-schedule">
       <header className={styles.heading}>
         <div className={styles.ornament} aria-hidden="true"><span /></div>
         <h2 id="wedding-schedule" className="font-display">Wedding schedule</h2>
-        {welcome ? <p>{welcome}</p> : null}
       </header>
 
       {events.length ? (
         <ol role="list" className={styles.timeline}>
           {events.map((event) => {
-            const art = scheduleArt[event.id] ?? INVITE_IMAGES[event.id]?.src;
-            const directions = eventDirectionsUrl(event);
-            const calendar = eventCalendarUrl(event);
-            const start = ceremonyStart(event.date, event.time);
+            const reference = referenceArt[event.id];
+            const art = ceremonyArt[event.id];
+            const invite = INVITE_IMAGES[event.id];
+            const illustration = reference ? (
+              <Image {...reference} alt="" sizes="(max-width: 639px) 46vw, 304px" className={styles.referenceArt} />
+            ) : (
+              <span className={styles.medallion} aria-hidden="true">
+                <span className={`font-script ${styles.ceremonyName}`}>{event.title}</span>
+                <Image
+                  src={art ?? "/wedding-monogram.png"}
+                  alt=""
+                  width={560}
+                  height={560}
+                  sizes="(max-width: 639px) 42vw, 280px"
+                  className={art ? styles.ceremonyArt : styles.monogram}
+                />
+              </span>
+            );
 
             return (
               <li key={event.id} className={styles.row}>
-                <div className={styles.medallion} aria-hidden="true">
-                  {art ? (
-                    <Image src={art} alt="" fill sizes="(max-width: 639px) 144px, 256px" />
-                  ) : (
-                    <Image src="/wedding-monogram.png" alt="" width={80} height={80} className={styles.monogram} />
-                  )}
-                </div>
                 <span className={styles.marker} aria-hidden="true" />
-                <div className={styles.details}>
-                  <h3 className="font-display">{event.title}</h3>
-                  <time className={styles.date} dateTime={start?.toISOString() ?? event.date ?? undefined}>
-                    {formatDate(event.date)}
-                    {event.time ? <span>{event.time}</span> : null}
-                  </time>
-                  {event.venue ? <p className={styles.venue}>{event.venue}</p> : null}
-                  <div className={styles.actions}>
-                    <Link href={`/events/${event.id}`}>Details <span aria-hidden="true">→</span></Link>
-                    {directions ? <a href={directions} target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a> : null}
-                    {calendar ? <a href={calendar} target="_blank" rel="noopener noreferrer">Add to calendar <span aria-hidden="true">↗</span></a> : null}
-                  </div>
-                </div>
+                {invite ? (
+                  <ScheduleInvitation
+                    title={event.title}
+                    invite={invite}
+                    summary={[formatDate(event.date), event.time, event.venue].filter(Boolean).join(" · ")}
+                  >
+                    {illustration}
+                  </ScheduleInvitation>
+                ) : (
+                  <Link href={`/events/${event.id}`} className={styles.tile} aria-label={`Open ${event.title} details`}>
+                    {illustration}
+                  </Link>
+                )}
               </li>
             );
           })}
         </ol>
       ) : <p className={styles.empty}>Schedule to be announced.</p>}
-
-      <div className={styles.footer}>
-        <Link href="/events">View all events <span aria-hidden="true">→</span></Link>
-      </div>
     </section>
   );
 }

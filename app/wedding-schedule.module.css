@@ -1,33 +1,20 @@
 .schedule {
   --schedule-paper: #faf4e8;
-  --schedule-ink: #3e292e;
   --schedule-maroon: #743140;
   --schedule-line: #b89594;
-  padding: clamp(3.75rem, 8vw, 7rem) 1.25rem;
+  padding: clamp(3.75rem, 8vw, 7rem) 1rem;
   background: var(--schedule-paper);
-  color: var(--schedule-ink);
+  color: var(--schedule-maroon);
 }
 
-.heading {
-  max-width: 52rem;
-  margin: 0 auto clamp(1.5rem, 4vw, 3rem);
-  text-align: center;
-}
+.heading { margin: 0 auto clamp(1.7rem, 4vw, 3rem); text-align: center; }
 
 .heading h2 {
   margin: .8rem 0 0;
-  color: var(--schedule-maroon);
-  font-size: clamp(3rem, 7vw, 5.65rem);
+  font-size: clamp(2.8rem, 7vw, 5.65rem);
   font-weight: 500;
   line-height: .94;
   letter-spacing: -.035em;
-}
-
-.heading p {
-  max-width: 35rem;
-  margin: 1rem auto 0;
-  font-size: .95rem;
-  line-height: 1.7;
 }
 
 .ornament {
@@ -54,8 +41,9 @@
 }
 
 .timeline {
-  --rail: clamp(2rem, 7vw, 6rem);
-  max-width: 67rem;
+  --rail: clamp(1rem, 4vw, 3rem);
+  --tile: clamp(8.25rem, 43vw, 19rem);
+  max-width: 43rem;
   margin-inline: auto;
   padding: 0;
   list-style: none;
@@ -65,12 +53,13 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail) minmax(0, 1fr);
-  grid-template-areas: "art rail details";
+  grid-template-areas: "art rail .";
   align-items: center;
-  padding-block: clamp(.7rem, 2.2vw, 1.7rem);
+  pointer-events: none;
 }
 
-.row:nth-child(even) { grid-template-areas: "details rail art"; }
+.row + .row { margin-top: calc(-1 * clamp(1.5rem, 7vw, 4.75rem)); }
+.row:nth-child(even) { grid-template-areas: ". rail art"; }
 
 .row::before,
 .row::after {
@@ -80,125 +69,149 @@
 }
 
 .row::before { inset: 0 auto 0 50%; width: 1px; }
-.row:first-child::before { top: 50%; }
-.row:last-child::before { bottom: 50%; }
-.row::after { top: 50%; right: 50%; width: calc(var(--rail) / 2); height: 1px; }
+.row:first-child::before { top: 46%; }
+.row:last-child::before { bottom: 54%; }
+.row::after { top: 46%; right: 50%; width: calc(var(--rail) / 2 + .2rem); height: 1px; }
 .row:nth-child(even)::after { right: auto; left: 50%; }
 
 .marker {
+  position: absolute;
   z-index: 1;
-  grid-area: rail;
-  justify-self: center;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
   border: 1px solid var(--schedule-paper);
   outline: 1px solid var(--schedule-line);
 }
 
-.medallion {
-  grid-area: art;
+.tile {
   position: relative;
-  isolation: isolate;
+  grid-area: art;
   display: grid;
-  place-items: center;
+  align-items: start;
   justify-self: end;
-  width: min(100%, clamp(9rem, 23vw, 16rem));
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid var(--schedule-line);
-  border-radius: 50%;
-  background: #f1e4dd;
+  width: min(100%, var(--tile));
+  aspect-ratio: 1 / 1.12;
+  padding: 0;
+  border: 0;
+  border-radius: 48%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
-.row:nth-child(even) .medallion { justify-self: start; }
+.row:nth-child(even) .tile { justify-self: start; }
 
-.medallion::after {
+.tile:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--schedule-maroon);
+  outline-offset: 4px;
+}
+
+.referenceArt {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.medallion {
+  position: relative;
+  display: block;
+  width: 94%;
+  aspect-ratio: 1;
+  margin: 1% auto 0;
+  border: 1px solid #b38481;
+  border-radius: 50%;
+  background: #f2dcd5;
+}
+
+.medallion::before {
   position: absolute;
-  z-index: 1;
-  inset: 4px;
-  border: 1px solid rgb(116 49 64 / .29);
+  inset: 3px;
+  border: 1px solid #d1aaa4;
   border-radius: inherit;
   pointer-events: none;
   content: "";
 }
 
-.medallion img { object-fit: cover; }
-
-.medallion .monogram {
-  width: 42%;
-  height: auto;
-  object-fit: contain;
-}
-
-.details {
-  grid-area: details;
-  max-width: 23rem;
-  text-align: left;
-}
-
-.row:nth-child(even) .details {
-  justify-self: end;
-  text-align: right;
-}
-
-.details h3 {
-  margin: 0;
-  color: var(--schedule-maroon);
-  font-size: clamp(2rem, 4vw, 3.75rem);
-  font-weight: 600;
+.ceremonyName {
+  position: absolute;
+  z-index: 1;
+  inset: 11% 0 auto;
+  color: #865251;
+  font-size: clamp(1.22rem, 4.5vw, 2.65rem);
   line-height: 1;
-  letter-spacing: -.025em;
-}
-
-.date {
-  display: block;
-  margin-top: .65rem;
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.date span { display: block; margin-top: .19rem; }
-
-.venue {
-  margin: .55rem 0 0;
-  font-size: .9rem;
-  line-height: 1.45;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .1rem .8rem;
-  margin-top: .3rem;
-}
-
-.row:nth-child(even) .actions { justify-content: flex-end; }
-
-.actions a,
-.footer a {
-  color: var(--schedule-maroon);
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-
-.actions a { padding-block: .34rem; font-size: .76rem; }
-
-.footer,
-.empty {
-  margin: 1.75rem auto 0;
   text-align: center;
 }
 
-.footer a { display: inline-block; padding: .65rem .25rem; font-size: .85rem; font-weight: 600; }
+.ceremonyArt {
+  position: absolute;
+  inset: 25% 4% auto;
+  width: 92%;
+  height: auto;
+}
 
-@media (max-width: 639px) {
-  .schedule { padding-inline: 1rem; }
-  .timeline { --rail: 1.35rem; }
-  .row { padding-block: .9rem; }
-  .details h3 { font-size: clamp(1.55rem, 6.2vw, 2.2rem); }
-  .date { font-size: .62rem; letter-spacing: .065em; }
-  .venue { font-size: .78rem; }
-  .actions { column-gap: .6rem; }
-  .actions a { font-size: .7rem; }
+.monogram { width: 40%; height: auto; margin: 38% auto 0; }
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(34rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--schedule-line);
+  border-radius: .45rem;
+  background: var(--schedule-paper);
+  color: var(--schedule-maroon);
+  pointer-events: auto;
+}
+
+.dialog::backdrop { background: rgb(41 23 27 / .65); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+
+.invitePanel { padding: 0 .5rem .5rem; }
+
+.dialogHeader {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .35rem .3rem .35rem .55rem;
+  background: var(--schedule-paper);
+}
+
+.dialogHeader h3 { font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.1; }
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover { background: #f1e1d8; }
+.invite { display: block; width: 100%; height: auto; }
+.empty { margin: 1.75rem auto 0; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile { transition: transform .22s ease-out; }
+  .tile:hover { transform: translateY(-3px); }
+  .dialog[open] { animation: invite-in .22s ease-out; }
+}
+
+@keyframes invite-in {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
