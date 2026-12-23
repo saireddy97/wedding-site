@@ -48,6 +48,8 @@
   text-transform: uppercase;
 }
 
+.announcement { font-weight: 400; }
+
 .names {
   margin: .65rem 0 .4rem;
   font-size: clamp(3rem, 6.2vw, 6.75rem);
@@ -61,6 +63,7 @@
 .weddingDay {
   display: block;
   margin-top: .4rem;
+  color: #83434f;
   font-size: clamp(1.18rem, 2.1vw, 1.65rem);
   line-height: 1.2;
   letter-spacing: .17em;
