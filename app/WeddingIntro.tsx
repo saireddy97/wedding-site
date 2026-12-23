@@ -1,7 +1,6 @@
 import type { PreludeEvent } from "../lib/prelude-types";
 import { eventCalendarUrl } from "../lib/wedding-links";
 import { ceremonyStart } from "../lib/wedding-time";
-import { Countdown } from "./HomeExtras";
 import styles from "./wedding-intro.module.css";
 
 const weekdays = [
@@ -57,9 +56,10 @@ export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
 
   return (
     <section className={styles.save} aria-labelledby="save-the-date">
+      <div className={styles.storyOrnament} aria-hidden="true"><span /></div>
+      <h2 id="save-the-date" className="font-display">Save the Date</h2>
       <div className={styles.saveLayout}>
         <div className={styles.saveCopy}>
-          <h2 id="save-the-date" className="font-display">Save the Date</h2>
           {weddingDate ? (
             <time className={`${styles.date} font-display`} dateTime={start?.toISOString() ?? marriage?.date ?? undefined}>
               {weddingDate.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
@@ -71,7 +71,6 @@ export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
           {calendarUrl ? (
             <a className={styles.calendarLink} href={calendarUrl} target="_blank" rel="noopener noreferrer">Add to calendar <span aria-hidden="true">↗</span></a>
           ) : null}
-          {start ? <div className={styles.countdown}><Countdown target={start.toISOString()} /></div> : null}
         </div>
         {weddingDate ? <WeddingMonth date={weddingDate} /> : null}
       </div>

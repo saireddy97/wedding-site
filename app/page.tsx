@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
-        <CoupleHero />
+        <CoupleHero date={marriage?.date} time={marriage?.time} />
         <SaveTheDate marriage={marriage} />
         <OurStory />
 

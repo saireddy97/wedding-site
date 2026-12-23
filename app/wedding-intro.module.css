@@ -1,15 +1,18 @@
 .save {
   padding: clamp(2.75rem, 7vw, 6rem) 1rem;
-  background: #f2e2dc;
+  background: #faf4e8;
   color: #743140;
+  text-align: center;
 }
 
 .saveLayout {
   display: grid;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  max-width: 56rem;
-  margin-inline: auto;
+  max-width: 52rem;
+  margin: clamp(1.45rem, 3vw, 2.25rem) auto 0;
+  padding: clamp(1.15rem, 3.8vw, 2.65rem);
+  border: 1px solid #d0a9a0;
+  border-radius: 1.5rem;
 }
 
 .saveCopy { text-align: center; }
@@ -22,8 +25,7 @@
 
 .date {
   display: block;
-  margin-top: 1rem;
-  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
   line-height: 1.25;
 }
 
@@ -53,21 +55,11 @@
 .calendarLink:hover { background: #5e2431; }
 .calendarLink:focus-visible { outline: 2px solid #743140; outline-offset: 4px; }
 
-.countdown {
-  width: min(100%, 23rem);
-  margin: 1.5rem auto 0;
-  padding-top: 1rem;
-  border-top: 1px solid rgb(116 49 64 / .25);
-}
-
 .calendarCard {
   width: min(100%, 25rem);
-  margin-inline: auto;
-  padding: clamp(1rem, 4vw, 1.75rem);
-  border: 1px solid #d0a9a0;
-  border-radius: 1.5rem;
-  background: #fff9ef;
-  box-shadow: 0 14px 36px rgb(116 49 64 / .08);
+  margin: 1.35rem auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid #dbc0b5;
 }
 
 .calendar {
@@ -95,8 +87,8 @@
 .weddingDay {
   display: inline-grid;
   place-items: center;
-  min-width: 1.85rem;
-  min-height: 1.85rem;
+  min-width: 2rem;
+  min-height: 2rem;
   border-radius: 50%;
   background: #743140;
   color: #fff8ef;
@@ -161,37 +153,12 @@
 
 @media (min-width: 768px) {
   .saveLayout:has(.calendarCard) { grid-template-columns: 1fr 1fr; }
-  .saveLayout:has(.calendarCard) .saveCopy { text-align: left; }
-  .saveLayout:has(.calendarCard) .countdown { margin-inline: 0; }
+  .saveLayout:has(.calendarCard) .saveCopy { padding-inline-end: clamp(1.1rem, 4vw, 2.75rem); }
+  .calendarCard {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 0 clamp(1.1rem, 4vw, 2.75rem);
+    border-top: 0;
+    border-inline-start: 1px solid #dbc0b5;
+  }
 }
-
-
-.clock {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  text-align: center;
-}
-
-.unit {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: .3rem;
-}
-
-.unit + .unit { border-inline-start: 1px solid rgb(116 49 64 / .2); }
-
-.unit dt {
-  font-size: .625rem;
-  font-weight: 600;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.unit dd {
-  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
-  line-height: 1;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.countdownComplete { font-size: .875rem; }
