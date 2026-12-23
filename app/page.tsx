@@ -1,6 +1,6 @@
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { ceremonyStart } from "../lib/wedding-time";
-import { BigDay } from "./BigDay";
+import { CountdownBanner } from "./CountdownBanner";
 import { CoupleHero } from "./CoupleHero";
 import { OurStory } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
@@ -26,7 +26,7 @@ export default function Home() {
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
-        <BigDay target={ceremony?.toISOString() ?? null} />
+        <CountdownBanner target={ceremony?.toISOString() ?? null} />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />
