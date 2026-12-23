@@ -1,6 +1,6 @@
 .save {
   padding: clamp(2.75rem, 7vw, 5.5rem) 1rem;
-  background: #faf4e8;
+  background: transparent;
   color: #743140;
   text-align: center;
 }

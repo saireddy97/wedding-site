@@ -26,19 +26,23 @@ export default function Home() {
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
-        {ceremony ? (
-          <div className="mx-auto my-16 max-w-2xl px-6">
-            <div className="flex items-center justify-center gap-4">
-              <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
-              <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
-            </div>
-            <div className="my-10 rounded-2xl border border-gold/60 px-6 py-8 shadow-md">
-              <Countdown target={ceremony.toISOString()} />
-            </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center md:flex-row md:justify-center">
+          <div className="w-full md:w-1/2">
+            <SaveTheDate />
           </div>
-        ) : null}
-        <SaveTheDate />
+          {ceremony ? (
+            <div className="my-12 w-full px-6 md:my-0 md:w-1/2">
+              <div className="flex items-center justify-center gap-4">
+                <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
+                <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
+              </div>
+              <div className="my-8">
+                <Countdown target={ceremony.toISOString()} />
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
+            </div>
+          ) : null}
+        </div>
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />
