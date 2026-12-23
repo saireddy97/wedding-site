@@ -96,7 +96,7 @@
 
   .together {
     position: absolute;
-    top: clamp(4rem, 9vw, 7rem);
+    top: clamp(5rem, 11vw, 8.5rem);
     left: clamp(1.5rem, 5vw, 5rem);
     width: calc(46% - clamp(1.5rem, 5vw, 5rem) - .75rem);
     margin: 0;
