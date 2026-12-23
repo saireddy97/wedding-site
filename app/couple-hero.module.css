@@ -83,6 +83,17 @@
 }
 
 @media (min-width: 768px) {
+  .feature::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 22%;
+    background: linear-gradient(to bottom, rgb(250 244 232 / 0), #faf4e8);
+    pointer-events: none;
+    z-index: 2;
+  }
+
   .together { margin-bottom: 1.9rem; }
   .names { margin-block: 0; }
   .announcement { margin-top: 1.65rem; }
