@@ -107,7 +107,7 @@
     margin: 0;
   }
   .names { margin-block: clamp(1.25rem, 2.6vw, 2.25rem); }
-  .announcement { margin-top: 2.6rem; }
+  .announcement { margin-top: 3.4rem; }
 }
 
 @media (max-width: 767px) {
