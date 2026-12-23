@@ -28,7 +28,7 @@ export function SaveTheDateSplit({ marriage }: { marriage?: PreludeEvent }) {
           <span className={styles.day}>{day}</span>
           <span className={styles.side}>{year}</span>
         </div>
-        {start && time ? <time className={styles.time} dateTime={start.toISOString()}>{time} IST</time> : null}
+        {start && time ? <time className={styles.timeBar} dateTime={start.toISOString()}>{time} IST</time> : null}
         {marriage.venue ? <p className={styles.venue}>{marriage.venue}</p> : null}
       </div>
 

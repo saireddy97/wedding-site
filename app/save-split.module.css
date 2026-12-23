@@ -56,9 +56,13 @@
   line-height: .9;
 }
 
-.time {
+.timeBar {
+  width: min(100%, 28rem);
   margin-top: 1rem;
-  font-size: .8rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  font-size: .9rem;
   font-weight: 600;
   letter-spacing: .2em;
   text-transform: uppercase;
