@@ -38,7 +38,7 @@ export default function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
           </div>
         ) : null}
-        <SaveTheDate marriage={marriage} />
+        <SaveTheDate />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />

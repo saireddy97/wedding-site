@@ -200,3 +200,10 @@
   width: 1px;
   background: #b89594;
 }
+
+.saveImage {
+  display: block;
+  width: min(100%, 48rem);
+  height: auto;
+  margin-inline: auto;
+}
