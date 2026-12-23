@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: minmax(0, 46%) minmax(0, 54%);
   grid-template-areas: "copy portrait";
-  min-height: clamp(28rem, 52vw, 52rem);
+  min-height: clamp(26rem, 52vw, 45rem);
   isolation: isolate;
   overflow: hidden;
   background: linear-gradient(108deg, #faf4e8 22%, #f3e9db 54%, #eaddcc);
