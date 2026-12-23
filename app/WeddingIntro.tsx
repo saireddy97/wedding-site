@@ -3,14 +3,25 @@ import styles from "./wedding-intro.module.css";
 
 export function SaveTheDate() {
   return (
-    <section className={styles.save} aria-label="Save the date">
+    <section className={styles.save} aria-labelledby="save-the-date">
+      <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
+      <h2 id="save-the-date" className={styles.saveHeading}>
+        <Image
+          src="/save-the-date-heading.png"
+          alt="Save the Date"
+          width={1080}
+          height={282}
+          sizes="(max-width: 767px) 100vw, 48rem"
+          className={styles.saveImage}
+        />
+      </h2>
       <Image
-        src="/save-the-date.png"
-        alt="Save the date: Sunday 21 February 2027 at 10:30 AM"
+        src="/save-the-date-details.png"
+        alt="Sunday 21 February 2027 at 10:30 AM"
         width={1080}
-        height={632}
-        sizes="(max-width: 767px) 100vw, 48rem"
-        className={styles.saveImage}
+        height={458}
+        sizes="(max-width: 767px) 100vw, 40rem"
+        className={styles.saveDetails}
       />
     </section>
   );
