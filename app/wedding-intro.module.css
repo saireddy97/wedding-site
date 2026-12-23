@@ -311,3 +311,21 @@
 
   .splitRight { padding-left: 3rem; }
 }
+
+.splitRight dl > div { gap: .55rem; }
+
+.splitRight dl > div + div { border-inline-start-color: rgb(184 137 47 / .5); }
+
+.splitRight dl dd {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 400;
+}
+
+.splitRight dl dt {
+  font-size: .7rem;
+  letter-spacing: .14em;
+}
+
+.splitRight dl { width: min(100%, 42rem); }
+
+.splitRight dl > div { padding-inline: 1.5rem; }
