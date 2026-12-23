@@ -210,9 +210,64 @@
 
 .saveHeading { margin: 0; }
 
-.saveDetails {
-  display: block;
-  width: min(100%, 40rem);
-  height: auto;
+.calendar {
+  width: min(100%, 30rem);
   margin: 1.5rem auto 0;
+  color: var(--maroon);
+}
+
+.calMonth {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+.calWeekdays,
+.calDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.calWeekdays {
+  margin-top: 1.25rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-size: clamp(.95rem, 2.2vw, 1.2rem);
+}
+
+.calDays { padding-top: .5rem; }
+
+.calDay {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(2.4rem, 6vw, 2.9rem);
+  font-family: var(--font-display);
+  font-size: .95rem;
+}
+
+.dayNum {
+  position: relative;
+  font-size: clamp(.9rem, 1.6vw, 1.15rem);
+  line-height: 1;
+}
+
+.heart {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(2.6rem, 5.2vw, 3.25rem);
+  height: clamp(2.6rem, 5.2vw, 3.25rem);
+  transform: translate(-50%, -48%);
+  color: #f26b6b;
+}
+
+.calTime {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }

@@ -28,7 +28,7 @@ export default function Home() {
         <CoupleHero date={marriage?.date} />
         <div className="mx-auto flex max-w-6xl flex-col items-center md:flex-row md:items-center md:justify-center">
           <div className="w-full md:w-1/2">
-            <SaveTheDate />
+            <SaveTheDate marriage={marriage} />
           </div>
           {ceremony ? (
             <div className="my-12 w-full px-6 md:my-0 md:w-1/2">

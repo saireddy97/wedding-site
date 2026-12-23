@@ -1,7 +1,30 @@
 import Image from "next/image";
+import type { PreludeEvent } from "../lib/prelude-types";
+import { ceremonyStart } from "../lib/wedding-time";
 import styles from "./wedding-intro.module.css";
 
-export function SaveTheDate() {
+const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAY_MS = 86_400_000;
+const HEART_PATH = "M12 21s-7.5-4.6-9.4-9.1C1.2 8.6 3.3 5 6.9 5c2 0 3.4 1.1 4.1 2.2C11.7 6.1 13.1 5 15.1 5c3.6 0 5.7 3.6 4.3 6.9C19.5 16.4 12 21 12 21z";
+
+export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
+  const date = marriage?.date ? new Date(`${marriage.date}T00:00:00Z`) : null;
+  const weddingDate = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === marriage?.date ? date : null;
+  const start = weddingDate ? ceremonyStart(marriage?.date, marriage?.time) : null;
+  const time = start?.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+
+  let monthLabel = "";
+  let week: { day: number; isWedding: boolean }[] = [];
+  if (weddingDate) {
+    const weekIndex = (weddingDate.getUTCDay() + 6) % 7;
+    const monday = weddingDate.getTime() - weekIndex * DAY_MS;
+    week = Array.from({ length: 7 }, (_, i) => {
+      const current = new Date(monday + i * DAY_MS);
+      return { day: current.getUTCDate(), isWedding: current.getTime() === weddingDate.getTime() };
+    });
+    monthLabel = `${weddingDate.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" })} ${weddingDate.getUTCFullYear()}`;
+  }
+
   return (
     <section className={styles.save} aria-labelledby="save-the-date">
       <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
@@ -15,14 +38,28 @@ export function SaveTheDate() {
           className={styles.saveImage}
         />
       </h2>
-      <Image
-        src="/save-the-date-details.png"
-        alt="Sunday 21 February 2027 at 10:30 AM"
-        width={1080}
-        height={458}
-        sizes="(max-width: 767px) 100vw, 40rem"
-        className={styles.saveDetails}
-      />
+
+      {weddingDate ? (
+        <div className={styles.calendar}>
+          <p className={styles.calMonth}>{monthLabel}</p>
+          <div className={styles.calWeekdays}>
+            {weekdayLabels.map((label) => <span key={label}>{label}</span>)}
+          </div>
+          <div className={styles.calDays}>
+            {week.map(({ day, isWedding }) => (
+              <span key={day} className={styles.calDay}>
+                {isWedding ? (
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.heart}>
+                    <path d={HEART_PATH} fill="currentColor" />
+                  </svg>
+                ) : null}
+                <span className={styles.dayNum}>{day}</span>
+              </span>
+            ))}
+          </div>
+          {time ? <p className={styles.calTime}><span aria-hidden="true">🕥</span> {time}</p> : null}
+        </div>
+      ) : <p>Wedding date to be announced</p>}
     </section>
   );
 }
