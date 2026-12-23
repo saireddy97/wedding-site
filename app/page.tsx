@@ -2,7 +2,7 @@ import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { ceremonyStart } from "../lib/wedding-time";
 import { CoupleHero } from "./CoupleHero";
 import { Countdown } from "./HomeExtras";
-import { OurStory } from "./WeddingIntro";
+import { OurStory, SaveTheDate } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
 import { WeddingSchedule } from "./WeddingSchedule";
 
@@ -38,6 +38,7 @@ export default function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
           </div>
         ) : null}
+        <SaveTheDate marriage={marriage} />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />
