@@ -27,12 +27,16 @@ export default function Home() {
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
         {ceremony ? (
-          <div className="mx-auto mt-12 max-w-2xl px-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em]">Just</p>
-            <div className="mt-4">
+          <div className="mx-auto my-16 max-w-2xl px-6">
+            <div className="flex items-center justify-center gap-4">
+              <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
+              <p className="text-xs font-semibold uppercase tracking-[0.24em]">Just</p>
+              <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
+            </div>
+            <div className="my-10">
               <Countdown target={ceremony.toISOString()} />
             </div>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
           </div>
         ) : null}
         <OurStory />
