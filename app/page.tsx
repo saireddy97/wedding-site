@@ -25,7 +25,6 @@ export default function Home() {
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
-        <SaveTheDate marriage={marriage} countdownTarget={ceremony?.toISOString() ?? null} />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />
@@ -38,6 +37,7 @@ export default function Home() {
           </p>
           <p className="mt-8 font-display text-xl italic text-maroon">With love, Sai &amp; Harshitha</p>
         </section>
+        <SaveTheDate marriage={marriage} countdownTarget={ceremony?.toISOString() ?? null} />
       </main>
     </>
   );
