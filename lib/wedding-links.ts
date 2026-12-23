@@ -4,7 +4,7 @@ import { ceremonyStart } from "./wedding-time";
 export function eventDirectionsUrl(event: PreludeEvent): string | null {
   if (event.locationUrl) return event.locationUrl;
   if (!event.venue) return null;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.venue)}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(event.venue)}`;
 }
 
 export function eventCalendarUrl(event: PreludeEvent): string | null {

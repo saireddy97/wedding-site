@@ -139,6 +139,7 @@
 
 .tile:focus-visible,
 .galleryControls button:focus-visible,
+.inviteAction:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--schedule-maroon);
   outline-offset: 4px;
@@ -200,9 +201,10 @@
 }
 
 .dialog {
+  --invite-height: calc(100dvh - 6.5rem);
   position: fixed;
   inset: 0;
-  width: min(34rem, calc(100% - 1.5rem));
+  width: min(38rem, calc(100% - 1.5rem), max(18rem, calc(var(--invite-height) * .74)));
   max-height: calc(100dvh - 1.5rem);
   margin: auto;
   overflow: auto;
@@ -217,36 +219,64 @@
 .dialog::backdrop { background: rgb(41 23 27 / .65); }
 :global(html):has(.dialog[open]) { overflow: hidden; }
 
-.invitePanel { padding: 0 .5rem .5rem; }
-
-.dialogHeader {
-  position: sticky;
-  z-index: 1;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .35rem .3rem .35rem .55rem;
-  background: var(--schedule-paper);
-}
-
-.dialogHeader h3 { font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.1; }
+.inviteArtwork { position: relative; }
 
 .close {
+  position: absolute;
+  z-index: 1;
+  top: .5rem;
+  right: .5rem;
   display: grid;
-  flex: none;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
+  background: var(--schedule-paper);
   font-size: 1.75rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .close:hover { background: #f1e1d8; }
-.invite { display: block; width: 100%; height: auto; }
+
+.invite {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: var(--invite-height);
+  object-fit: contain;
+}
+
+.inviteActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  padding: .5rem;
+  border-top: 1px solid #ead7cb;
+}
+
+.inviteAction {
+  display: grid;
+  place-content: center;
+  min-height: 2.75rem;
+  padding: .3rem;
+  border: 1px solid var(--schedule-maroon);
+  border-radius: .5rem;
+  text-align: center;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.inviteAction:first-child {
+  background: var(--schedule-maroon);
+  color: var(--schedule-paper);
+}
+
+.inviteAction[href]:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.inviteAction:disabled { background: #f3e5da; color: #735057; border-color: #ccada6; }
+.inviteAction small { font-weight: 400; }
 .empty { margin: 1.75rem auto 0; text-align: center; }
 
 @media (prefers-reduced-motion: no-preference) {

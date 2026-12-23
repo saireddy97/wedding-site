@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PreludeEvent } from "../lib/prelude-types";
+import { eventCalendarUrl, eventDirectionsUrl } from "../lib/wedding-links";
 import { formatDate, INVITE_IMAGES } from "./events/event-parts";
 import { ScheduleInvitation } from "./ScheduleInvitation";
 import { ScheduleGallery } from "./ScheduleGallery";
@@ -50,6 +51,8 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
                     title={event.title}
                     invite={invite}
                     summary={[formatDate(event.date), event.time, event.venue].filter(Boolean).join(" · ")}
+                    calendarUrl={eventCalendarUrl(event)}
+                    directionsUrl={eventDirectionsUrl(event)}
                   >
                     {illustration}
                     <span className={styles.tileAction} aria-hidden="true">View invitation <span>↗</span></span>
