@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./couple-hero.module.css";
+import styles from "./wedding-intro.module.css";
 
 export function Countdown({ target }: { target: string }) {
   const [remaining, setRemaining] = useState<number | null>(null);

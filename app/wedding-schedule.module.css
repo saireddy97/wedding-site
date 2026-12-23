@@ -296,6 +296,19 @@
   object-fit: contain;
 }
 
+@media (max-width: 639px) {
+  .inviteArtwork {
+    width: 100%;
+    height: min(var(--invite-height), calc((100vw - 1.5rem) * 1.41));
+    background: var(--schedule-paper);
+  }
+
+  .invite {
+    width: 100%;
+    height: 100%;
+  }
+}
+
 .inviteActions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

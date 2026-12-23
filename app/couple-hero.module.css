@@ -44,58 +44,9 @@
 .names i { color: #83434f; font-weight: 400; }
 .names span { display: block; }
 
-.date {
-  display: block;
-  margin-top: 1.4rem;
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.countdown {
-  width: min(100%, 24rem);
-  margin-top: 1.7rem;
-  border-top: 1px solid rgb(116 49 64 / .25);
-  padding-top: .95rem;
-  color: #743140;
-}
-
-.clock {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  text-align: center;
-}
-
-.unit {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: .3rem;
-}
-
-.unit + .unit { border-inline-start: 1px solid rgb(116 49 64 / .2); }
-
-.unit dt {
-  font-size: .625rem;
-  font-weight: 600;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.unit dd {
-  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
-  line-height: 1;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.countdownComplete { font-size: .875rem; }
-
 @media (prefers-reduced-motion: no-preference) {
   .photo { animation: portrait-in 1.25s cubic-bezier(.2, .65, .3, 1) both; }
   .names { animation: copy-in .75s .12s ease-out both; }
-  .date { animation: copy-in .65s .24s ease-out both; }
-  .countdown { animation: copy-in .65s .36s ease-out both; }
 }
 
 @keyframes portrait-in {
@@ -135,5 +86,4 @@
   }
 
   .names span { display: inline; }
-  .countdown { margin-inline: auto; }
 }
