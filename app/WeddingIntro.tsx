@@ -55,6 +55,7 @@ export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
   return (
     <section className={styles.save} aria-labelledby="save-the-date">
       <div className={styles.saveBody}>
+        <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
         <h2 id="save-the-date" className="font-display">Save the Date</h2>
         {weddingDate ? <WeddingMonth date={weddingDate} /> : <p>Wedding date to be announced</p>}
         {start ? (
