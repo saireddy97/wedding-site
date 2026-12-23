@@ -30,7 +30,6 @@ export default function Home() {
           <div className="mx-auto my-16 max-w-2xl px-6">
             <div className="flex items-center justify-center gap-4">
               <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
-              <p className="text-xs font-semibold uppercase tracking-[0.24em]">Just</p>
               <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
             </div>
             <div className="my-10 rounded-2xl border border-gold/60 px-6 py-8 shadow-md">
