@@ -329,7 +329,3 @@
 .splitRight dl { width: min(100%, 42rem); }
 
 .splitRight dl > div { padding-inline: 1.5rem; }
-
-@media (max-width: 767px) {
-  .save { padding-bottom: 1rem; }
-}
