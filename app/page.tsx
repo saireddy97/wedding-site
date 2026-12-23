@@ -28,7 +28,11 @@ export default function Home() {
         <CoupleHero date={marriage?.date} />
         {ceremony ? (
           <div className="mx-auto mt-12 max-w-2xl px-6">
-            <Countdown target={ceremony.toISOString()} />
+            <p className="text-xs font-semibold uppercase tracking-[0.24em]">Just</p>
+            <div className="mt-4">
+              <Countdown target={ceremony.toISOString()} />
+            </div>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
           </div>
         ) : null}
         <OurStory />
