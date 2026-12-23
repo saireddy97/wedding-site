@@ -19,7 +19,7 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
     <section className={styles.schedule} aria-labelledby="wedding-schedule">
       <header className={styles.heading}>
         <div className={styles.ornament} aria-hidden="true"><span /></div>
-        <h2 id="wedding-schedule" className="font-display">Wedding schedule</h2>
+        <h2 id="wedding-schedule" className="font-display">Events</h2>
       </header>
 
       {events.length ? (
@@ -37,7 +37,7 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
                   alt=""
                   width={560}
                   height={art ? 626 : 560}
-                  sizes="(max-width: 639px) 75vw, 288px"
+                  sizes="(max-width: 639px) min(calc(100vw - 4.25rem), 24rem), 288px"
                   className={art ? styles.illustration : styles.monogram}
                 />
               </span>

@@ -52,7 +52,7 @@
   position: relative;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: min(83%, 19.25rem);
+  grid-auto-columns: 100%;
   gap: var(--gallery-gap);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -123,6 +123,10 @@
 }
 
 .tileAction span { font-size: .9rem; }
+
+@media (max-width: 639px) {
+  .gallery { max-width: 26rem; }
+}
 
 @media (min-width: 640px) {
   .galleryTrack { grid-auto-columns: calc((100% - var(--gallery-gap)) / 2); }
