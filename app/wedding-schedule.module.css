@@ -74,6 +74,7 @@
 }
 
 .galleryControls[hidden] { display: none; }
+.galleryDots { display: none; }
 
 .galleryControls button {
   display: grid;
@@ -126,6 +127,46 @@
 
 @media (max-width: 639px) {
   .gallery { max-width: 26rem; }
+  .galleryViewport { overflow: clip; }
+  .galleryTrack {
+    gap: 0;
+    overflow: visible;
+    padding: 0;
+    scroll-snap-type: none;
+    touch-action: pan-y pinch-zoom;
+    transform: translateX(calc(var(--slide-offset) + var(--swipe-x, 0px)));
+  }
+  .galleryItem { padding: .6rem .5rem .85rem; }
+  .galleryTrack[data-dragging] { user-select: none; }
+  .galleryControls { display: none; }
+  .galleryDots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: .35rem;
+  }
+  .galleryDots button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .galleryDots button::before {
+    width: .55rem;
+    height: .55rem;
+    border: 1px solid var(--schedule-maroon);
+    border-radius: 50%;
+    content: "";
+  }
+  .galleryDots button[aria-current="true"]::before {
+    background: var(--schedule-maroon);
+  }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .galleryTrack:not([data-dragging]) { transition: transform .36s cubic-bezier(.22, .8, .3, 1); }
 }
 
 @media (min-width: 640px) {
@@ -139,6 +180,7 @@
 
 .tile:focus-visible,
 .galleryControls button:focus-visible,
+.galleryDots button:focus-visible,
 .inviteAction:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--schedule-maroon);
@@ -201,7 +243,7 @@
 }
 
 .dialog {
-  --invite-height: calc(100dvh - 6.5rem);
+  --invite-height: calc(100dvh - 7rem);
   position: fixed;
   inset: 0;
   width: min(38rem, calc(100% - 1.5rem), max(18rem, calc(var(--invite-height) * .74)));
@@ -209,9 +251,8 @@
   margin: auto;
   overflow: auto;
   padding: 0;
-  border: 1px solid var(--schedule-line);
-  border-radius: .45rem;
-  background: var(--schedule-paper);
+  border: 0;
+  background: transparent;
   color: var(--schedule-maroon);
   pointer-events: auto;
 }
@@ -219,7 +260,14 @@
 .dialog::backdrop { background: rgb(41 23 27 / .65); }
 :global(html):has(.dialog[open]) { overflow: hidden; }
 
-.inviteArtwork { position: relative; }
+.inviteArtwork {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: .8rem;
+}
 
 .close {
   position: absolute;
@@ -241,7 +289,8 @@
 
 .invite {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   max-height: var(--invite-height);
   object-fit: contain;
@@ -250,9 +299,8 @@
 .inviteActions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .5rem;
-  padding: .5rem;
-  border-top: 1px solid #ead7cb;
+  gap: .75rem;
+  margin: .85rem .25rem .25rem;
 }
 
 .inviteAction {
@@ -261,7 +309,8 @@
   min-height: 2.75rem;
   padding: .3rem;
   border: 1px solid var(--schedule-maroon);
-  border-radius: .5rem;
+  border-radius: .65rem;
+  background: var(--schedule-paper);
   text-align: center;
   font-size: .82rem;
   font-weight: 600;
