@@ -2,6 +2,9 @@
   --schedule-paper: #faf4e8;
   --schedule-maroon: #743140;
   --schedule-line: #b89594;
+  --medallion-fill: #f6dfdb;
+  --medallion-line: #b97b78;
+  --medallion-title: #803c4a;
   padding: clamp(3.75rem, 8vw, 7rem) 1rem;
   background: var(--schedule-paper);
   color: var(--schedule-maroon);
@@ -113,40 +116,57 @@
 .medallion {
   position: relative;
   display: block;
-  width: 96%;
-  aspect-ratio: 1;
-  margin-inline: auto;
-  border: 1px solid #b38481;
-  border-radius: 50%;
-  background: #f2dcd5;
+  width: 100%;
+  aspect-ratio: 560 / 626;
+  container-type: inline-size;
 }
 
-.medallion::before {
+.medallion::before,
+.medallion::after {
   position: absolute;
-  inset: 3px;
-  border: 1px solid #d1aaa4;
-  border-radius: inherit;
-  pointer-events: none;
+  top: 1.92%;
+  left: 50%;
+  width: 92.86%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: max(1px, .36cqw) solid var(--medallion-line);
+  border-radius: 50%;
+  background: var(--medallion-fill);
   content: "";
+}
+
+.medallion::after {
+  top: 3.04%;
+  width: 90.36%;
+  border-width: max(.5px, .18cqw);
+  background: transparent;
 }
 
 .ceremonyName {
   position: absolute;
-  z-index: 1;
-  inset: 11% 0 auto;
-  color: #865251;
-  font-size: clamp(1.22rem, 4.5vw, 2.65rem);
+  z-index: 2;
+  inset: 9.5% 10% auto;
+  color: var(--medallion-title);
+  font-size: 12.5cqw;
   line-height: 1;
   text-align: center;
 }
 
 .illustration {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
 }
 
-.monogram { width: 40%; height: auto; margin: 38% auto 0; }
+.monogram {
+  position: relative;
+  z-index: 1;
+  width: 40%;
+  height: auto;
+  margin: 38% auto 0;
+}
 
 .dialog {
   position: fixed;
