@@ -313,11 +313,11 @@
   .splitRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
 
   .splitLeft {
-    padding-right: 3rem;
+    padding-right: 3.5rem;
     border-right: 1px solid rgb(184 137 47 / .35);
   }
 
-  .splitRight { padding-left: 3rem; }
+  .splitRight { padding-left: 3.5rem; }
 }
 
 .splitRight dl > div { gap: .55rem; }
@@ -339,7 +339,7 @@
 .splitRight dl > div { padding-inline: 1.5rem; }
 
 @media (max-width: 767px) {
-  .splitRow { margin-top: .75rem; gap: 1.1rem; }
+  .splitRow { margin-top: .75rem; gap: 1.75rem; }
 }
 
 .heart { animation: save-beat 1.6s ease-in-out infinite; }
