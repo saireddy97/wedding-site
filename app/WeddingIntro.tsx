@@ -79,8 +79,19 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
       </div>
       {calendarUrl && appleCalendarUrl ? (
         <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
-          <a className={styles.calendarLink} href={calendarUrl} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-          <a className={styles.calendarLink} href={appleCalendarUrl} download="sai-and-harshitha-wedding.ics">Apple / Outlook</a>
+          <a className={styles.calendarLink} href={calendarUrl} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.calendarIcon}>
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M3 10h18M8 2v4M16 2v4" />
+              </svg>
+              Google Calendar
+            </a>
+          <a className={styles.calendarLink} href={appleCalendarUrl} download="sai-and-harshitha-wedding.ics">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.calendarIcon}>
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              Apple / Outlook
+            </a>
         </div>
       ) : null}
       </Reveal>
