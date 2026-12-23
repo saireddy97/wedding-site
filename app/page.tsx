@@ -1,4 +1,6 @@
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
+import { ceremonyStart } from "../lib/wedding-time";
+import { BigDay } from "./BigDay";
 import { CoupleHero } from "./CoupleHero";
 import { OurStory } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
@@ -17,12 +19,14 @@ function Ornament() {
 export default function Home() {
   const marriage = PRELUDE_EVENTS.find((e) => e.id === "marriage");
   const publicEvents = PRELUDE_EVENTS.filter((e) => e.audience === "everyone");
+  const ceremony = ceremonyStart(marriage?.date, marriage?.time);
 
   return (
     <>
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
+        <BigDay target={ceremony?.toISOString() ?? null} />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />
