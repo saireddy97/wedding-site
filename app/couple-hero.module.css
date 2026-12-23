@@ -28,7 +28,7 @@
   overflow: hidden;
   mask-image:
     linear-gradient(to right, transparent, #000 17%),
-    linear-gradient(to bottom, #000 74%, transparent);
+    linear-gradient(to bottom, #000 86%, transparent);
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
   mix-blend-mode: multiply;
@@ -88,7 +88,7 @@
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    height: 22%;
+    height: 12%;
     background: linear-gradient(to bottom, rgb(250 244 232 / 0), #faf4e8);
     pointer-events: none;
     z-index: 2;
