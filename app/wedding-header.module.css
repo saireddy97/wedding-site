@@ -25,16 +25,27 @@
 
 .nav {
   display: flex;
-  gap: clamp(.75rem, 3vw, 2rem);
+  align-items: center;
+  gap: clamp(.9rem, 3vw, 2.25rem);
 }
 
 .nav a {
-  padding-block: .65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   font-size: .82rem;
+  font-weight: 500;
 }
 
 .nav a:hover,
 .nav a[aria-current="page"] {
   text-decoration: underline;
-  text-underline-offset: .35em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .4em;
+}
+
+.nav a:focus-visible, .brand:focus-visible {
+  outline: 2px solid #743140;
+  outline-offset: 2px;
 }

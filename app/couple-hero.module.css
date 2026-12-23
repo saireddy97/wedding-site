@@ -1,55 +1,66 @@
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
-  grid-template-areas: "copy portrait";
-  min-height: max(33rem, calc(100svh - 4.25rem));
   background: #faf4e8;
   color: #35242a;
 }
 
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  grid-template-areas: "copy portrait";
+  min-height: clamp(24rem, 39vw, 39rem);
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(108deg, #faf4e8 22%, #f3e9db 54%, #eaddcc);
+}
+
 .copy {
   grid-area: copy;
+  z-index: 1;
   align-self: center;
-  padding: 4rem 1rem 4rem clamp(2rem, 8vw, 10rem);
-  text-align: left;
+  padding: 2rem .75rem 2rem clamp(1.5rem, 5vw, 5rem);
+  text-align: center;
 }
 
 .portrait {
   grid-area: portrait;
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 13%);
+  mask-image: linear-gradient(to right, transparent, #000 17%);
   mix-blend-mode: multiply;
 }
 
 .photo {
   object-fit: cover;
-  object-position: center 26%;
+  object-position: center 27%;
+  filter: brightness(1.05);
 }
 
-@media (min-width: 768px) {
-  .photo {
-    /* Neutralize the pale gray studio backdrop before compositing it onto ivory. */
-    filter: brightness(1.06);
-  }
+.together,
+.announcement {
+  font-size: clamp(.65rem, 1.05vw, .85rem);
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
 }
 
 .names {
-  font-size: clamp(3.5rem, 7.7vw, 8rem);
+  margin: .65rem 0 .4rem;
+  font-size: clamp(3rem, 6.2vw, 6.75rem);
   font-weight: 500;
-  line-height: .9;
+  line-height: 1.06;
   letter-spacing: -.035em;
 }
 
 .names i { color: #83434f; font-weight: 400; }
-.names span { display: block; }
 
-.countdown {
-  width: min(100%, 23rem);
-  margin-top: 1.6rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgb(116 49 64 / .25);
-  color: #743140;
+.weddingDay {
+  display: block;
+  margin-top: .4rem;
+  font-size: clamp(1.18rem, 2.1vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: .17em;
+  font-variant-numeric: lining-nums;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -67,34 +78,41 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@media (min-width: 768px) {
+  .together { margin-bottom: 1.9rem; }
+  .names { margin-block: 0; }
+  .announcement { margin-top: 1.65rem; }
+}
+
 @media (max-width: 767px) {
-  .hero {
+  .feature {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "portrait" "copy";
-    grid-template-rows: minmax(clamp(15rem, 50svh, 36rem), 1fr) auto;
+    grid-template-rows: clamp(17rem, 61svh, 36rem) auto;
     min-height: calc(100svh - 4.25rem);
+    background: #faf4e8;
   }
 
   .portrait {
-    mask-image: linear-gradient(to bottom, #000 64%, rgb(0 0 0 / .72) 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 67%, rgb(0 0 0 / .76) 80%, transparent);
   }
+
+  .photo { object-position: center 21%; }
 
   .copy {
-    position: relative;
-    z-index: 1;
-    margin-top: -1.5rem;
-    padding: 0 1rem 1.75rem;
-    text-align: center;
+    align-self: start;
+    margin-top: -1.7rem;
+    padding: 0 1rem 1.65rem;
   }
 
-  .names {
-    font-size: clamp(2.65rem, 12.25vw, 4.5rem);
-    line-height: 1;
-    text-wrap: balance;
+  .together {
+    position: absolute;
+    top: clamp(1.35rem, 5.3vw, 2.15rem);
+    inset-inline: 1rem;
   }
 
-  .names span { display: inline; }
-  .countdown { margin: .9rem auto 0; padding-top: .75rem; }
+  .names { font-size: clamp(3rem, 12.2vw, 5.5rem); }
+  .announcement { margin-top: 1rem; }
 }
 
 .clock {

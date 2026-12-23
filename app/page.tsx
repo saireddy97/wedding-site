@@ -1,6 +1,6 @@
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { CoupleHero } from "./CoupleHero";
-import { OurStory, SaveTheDate } from "./WeddingIntro";
+import { OurStory } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
 import { WeddingSchedule } from "./WeddingSchedule";
 
@@ -22,8 +22,7 @@ export default function Home() {
     <>
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
-        <CoupleHero date={marriage?.date} time={marriage?.time} />
-        <SaveTheDate marriage={marriage} />
+        <CoupleHero date={marriage?.date} />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />
