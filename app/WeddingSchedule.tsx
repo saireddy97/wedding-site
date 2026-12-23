@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { PreludeEvent } from "../lib/prelude-types";
 import { formatDate, INVITE_IMAGES } from "./events/event-parts";
 import { ScheduleInvitation } from "./ScheduleInvitation";
+import { ScheduleGallery } from "./ScheduleGallery";
 import styles from "./wedding-schedule.module.css";
 
 const ceremonyArt: Record<string, string> = {
@@ -22,7 +23,7 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
       </header>
 
       {events.length ? (
-        <ol role="list" className={styles.timeline}>
+        <ScheduleGallery eventCount={events.length}>
           {events.map((event) => {
             const art = ceremonyArt[event.id];
             const invite = INVITE_IMAGES[event.id];
@@ -36,15 +37,14 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
                   alt=""
                   width={560}
                   height={art ? 626 : 560}
-                  sizes="(max-width: 639px) 43vw, 304px"
+                  sizes="(max-width: 639px) 75vw, 288px"
                   className={art ? styles.illustration : styles.monogram}
                 />
               </span>
             );
 
             return (
-              <li key={event.id} className={styles.row}>
-                <span className={styles.marker} aria-hidden="true" />
+              <li key={event.id} className={styles.galleryItem}>
                 {invite ? (
                   <ScheduleInvitation
                     title={event.title}
@@ -52,16 +52,18 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
                     summary={[formatDate(event.date), event.time, event.venue].filter(Boolean).join(" · ")}
                   >
                     {illustration}
+                    <span className={styles.tileAction} aria-hidden="true">View invitation <span>↗</span></span>
                   </ScheduleInvitation>
                 ) : (
                   <Link href={`/events/${event.id}`} className={styles.tile} aria-label={`Open ${event.title} details`}>
                     {illustration}
+                    <span className={styles.tileAction} aria-hidden="true">View details <span>↗</span></span>
                   </Link>
                 )}
               </li>
             );
           })}
-        </ol>
+        </ScheduleGallery>
       ) : <p className={styles.empty}>Schedule to be announced.</p>}
     </section>
   );

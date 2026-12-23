@@ -35,79 +35,106 @@
   content: "";
 }
 
-.ornament span,
-.marker {
+.ornament span {
   width: .45rem;
   height: .45rem;
   transform: rotate(45deg);
   background: var(--schedule-maroon);
 }
 
-.timeline {
-  --rail: clamp(1rem, 4vw, 3rem);
-  --tile: clamp(8.25rem, 43vw, 19rem);
-  max-width: 43rem;
+.gallery {
+  max-width: 62rem;
   margin-inline: auto;
-  padding: 0;
+}
+
+.galleryTrack {
+  --gallery-gap: clamp(.8rem, 2vw, 1.35rem);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(83%, 19.25rem);
+  gap: var(--gallery-gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: .5rem;
+  scrollbar-width: none;
+  padding: .6rem .5rem .85rem;
   list-style: none;
 }
 
-.row {
-  --marker-position: 44%;
-  position: relative;
+.galleryTrack::-webkit-scrollbar { display: none; }
+.galleryItem { min-width: 0; scroll-snap-align: start; }
+
+.galleryControls {
+  display: flex;
+  justify-content: center;
+  gap: .6rem;
+  margin-top: .9rem;
+}
+
+.galleryControls[hidden] { display: none; }
+
+.galleryControls button {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--rail) minmax(0, 1fr);
-  grid-template-areas: "art rail .";
-  align-items: center;
-  pointer-events: none;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--medallion-line);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.row + .row { margin-top: calc(-1 * clamp(1.5rem, 7vw, 4.75rem)); }
-.row:nth-child(even) { grid-template-areas: ". rail art"; }
-
-.row::before,
-.row::after {
-  position: absolute;
-  background: var(--schedule-line);
-  content: "";
+.galleryControls button:hover:not([aria-disabled="true"]) {
+  background: var(--medallion-fill);
 }
 
-.row::before { inset: 0 auto 0 50%; width: 1px; }
-.row:first-child::before { top: var(--marker-position); }
-.row:last-child::before { bottom: calc(100% - var(--marker-position)); }
-.row::after { top: var(--marker-position); right: 50%; width: calc(var(--rail) / 2 + .7rem); height: 1px; }
-.row:nth-child(even)::after { right: auto; left: 50%; }
-
-.marker {
-  position: absolute;
-  z-index: 1;
-  top: var(--marker-position);
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-  border: 1px solid var(--schedule-paper);
-  outline: 1px solid var(--schedule-line);
+.galleryControls button[aria-disabled="true"] {
+  opacity: .42;
+  cursor: default;
 }
 
 .tile {
   position: relative;
-  grid-area: art;
   display: grid;
-  align-items: start;
-  justify-self: end;
-  width: min(100%, var(--tile));
-  aspect-ratio: 560 / 626;
-  padding: 0;
-  border: 0;
-  border-radius: 48%;
-  background: transparent;
+  align-content: space-between;
+  width: 100%;
+  height: 100%;
+  gap: .875rem;
+  padding: clamp(.7rem, 1.65vw, 1rem);
+  border: 1px solid #dcc0b4;
+  border-radius: 1.25rem;
+  background: #fff9f0;
   color: inherit;
+  text-decoration: none;
   cursor: pointer;
-  pointer-events: auto;
 }
 
-.row:nth-child(even) .tile { justify-self: start; }
+.tileAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding-block: .65rem .2rem;
+  border-top: 1px solid #ead7cb;
+  font-size: .81rem;
+}
+
+.tileAction span { font-size: .9rem; }
+
+@media (min-width: 640px) {
+  .galleryTrack { grid-auto-columns: calc((100% - var(--gallery-gap)) / 2); }
+}
+
+@media (min-width: 960px) {
+  .galleryTrack { grid-auto-columns: calc((100% - 2 * var(--gallery-gap)) / 3); }
+}
+
 
 .tile:focus-visible,
+.galleryControls button:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--schedule-maroon);
   outline-offset: 4px;
@@ -219,8 +246,11 @@
 .empty { margin: 1.75rem auto 0; text-align: center; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tile { transition: transform .22s ease-out; }
-  .tile:hover { transform: translateY(-3px); }
+  .galleryTrack { scroll-behavior: smooth; }
+  .tile, .illustration, .tileAction span { transition: transform .26s ease, border-color .26s ease; }
+  .tile:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--medallion-line); }
+  .tile:is(:hover, :focus-visible) .illustration { transform: translateY(-2px); }
+  .tile:is(:hover, :focus-visible) .tileAction span { transform: translate(2px, -2px); }
   .dialog[open] { animation: invite-in .22s ease-out; }
 }
 
