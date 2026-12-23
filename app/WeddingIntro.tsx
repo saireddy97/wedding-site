@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { PreludeEvent } from "../lib/prelude-types";
 import { ceremonyStart } from "../lib/wedding-time";
 import { Countdown } from "./HomeExtras";
+import { Reveal } from "./events/Reveal";
 import styles from "./wedding-intro.module.css";
 
 const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -28,6 +29,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
 
   return (
     <section className={styles.save} aria-labelledby="save-the-date">
+      <Reveal>
       <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
       <h2 id="save-the-date" className={styles.saveHeading}>
         <Image
@@ -72,6 +74,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
           </div>
         ) : null}
       </div>
+      </Reveal>
     </section>
   );
 }
