@@ -86,6 +86,8 @@
 }
 
 @media (min-width: 768px) {
+  .copy { margin-bottom: clamp(2rem, 5vw, 4rem); }
+
   .feature::after {
     content: "";
     position: absolute;
