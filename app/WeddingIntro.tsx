@@ -33,6 +33,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
   return (
     <section className={styles.save} aria-labelledby="save-the-date">
       <Reveal>
+      <div className={styles.saveContent}>
       <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
       <h2 id="save-the-date" className={styles.saveHeading}>
         <Image
@@ -76,6 +77,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
             <p className={styles.untilText}>Until we get married!</p>
           </div>
         ) : null}
+      </div>
       </div>
       {calendarUrl && appleCalendarUrl ? (
         <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
