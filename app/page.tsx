@@ -2,7 +2,6 @@ import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { ceremonyStart } from "../lib/wedding-time";
 import { CoupleHero } from "./CoupleHero";
 import { Countdown } from "./HomeExtras";
-import countdown from "./countdown-banner.module.css";
 import { OurStory } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
 import { WeddingSchedule } from "./WeddingSchedule";
@@ -28,11 +27,9 @@ export default function Home() {
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
         {ceremony ? (
-          <section aria-labelledby="countdown-heading" className={countdown.banner}>
-            <h2 id="countdown-heading" className={countdown.label}>Just</h2>
+          <div className="mx-auto mt-12 max-w-2xl px-6">
             <Countdown target={ceremony.toISOString()} />
-            <p className={countdown.caption}>Until we get married!</p>
-          </section>
+          </div>
         ) : null}
         <OurStory />
 
