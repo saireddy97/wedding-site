@@ -14,6 +14,8 @@ export function SaveTheDateSplit({ marriage }: { marriage?: PreludeEvent }) {
   const day = date.getUTCDate();
   const year = date.getUTCFullYear();
   const start = ceremonyStart(marriage.date, marriage.time);
+  const googleUrl = eventCalendarUrl(marriage);
+  const appleUrl = eventAppleCalendarUrl(marriage);
   const time = start?.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
 
   return (
@@ -36,10 +38,12 @@ export function SaveTheDateSplit({ marriage }: { marriage?: PreludeEvent }) {
             <Countdown target={start.toISOString()} />
           </div>
         ) : null}
-        <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
-          <a className={styles.calendarLink} href={eventCalendarUrl(marriage)} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-          <a className={styles.calendarLink} href={eventAppleCalendarUrl(marriage)} download="sai-and-harshitha-wedding.ics">Apple / Outlook</a>
-        </div>
+        {googleUrl && appleUrl ? (
+          <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
+            <a className={styles.calendarLink} href={googleUrl} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <a className={styles.calendarLink} href={appleUrl} download="sai-and-harshitha-wedding.ics">Apple / Outlook</a>
+          </div>
+        ) : null}
       </div>
     </section>
   );
