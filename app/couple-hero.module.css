@@ -48,7 +48,7 @@
   text-transform: uppercase;
 }
 
-.announcement { font-weight: 400; }
+.announcement { font-weight: 400; color: #83434f; }
 
 .names {
   margin: .65rem 0 .4rem;
