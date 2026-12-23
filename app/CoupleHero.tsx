@@ -15,7 +15,7 @@ export function CoupleHero({ date }: { date?: string | null }) {
           <h1 id="couple-names" className={`${styles.names} font-display`}>
             Sai <i>&amp;</i> Harshitha
           </h1>
-          <p className={styles.announcement}>We Are Getting Married</p>
+          <p className={`${styles.announcement} font-display`}>We Are Getting Married</p>
           {formattedDate ? <time className={`${styles.weddingDay} font-display`} dateTime={date ?? undefined}>{formattedDate}</time> : null}
         </div>
         <div className={styles.portrait}>
