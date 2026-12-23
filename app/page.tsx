@@ -1,6 +1,7 @@
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { ceremonyStart } from "../lib/wedding-time";
 import { CoupleHero } from "./CoupleHero";
+import { Reveal } from "./events/Reveal";
 import { MobileWeddingCountdown, OurStory, SaveTheDate } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
 import { WeddingSchedule } from "./WeddingSchedule";
@@ -31,12 +32,14 @@ export default function Home() {
         <WeddingSchedule events={publicEvents} />
 
         <section className="mx-auto mt-16 w-[calc(100%-2.5rem)] max-w-md rounded-t-[160px] rounded-b-[2rem] border border-gold/50 bg-cream px-8 pb-12 pt-20">
-          <h2 className="font-display text-5xl italic text-maroon">Thank You</h2>
-          <Ornament />
-          <p className="mt-6 text-sm leading-relaxed text-maroon/80">
-            Your presence and blessings will make our day complete. Thank you for being part of our story.
-          </p>
-          <p className="mt-8 font-display text-xl italic text-maroon">With love, Sai &amp; Harshitha</p>
+          <Reveal>
+            <h2 className="font-display text-5xl italic text-maroon">Thank You</h2>
+            <Ornament />
+            <p className="mt-6 text-sm leading-relaxed text-maroon/80">
+              Your presence and blessings will make our day complete. Thank you for being part of our story.
+            </p>
+            <p className="mt-8 font-display text-xl italic text-maroon">With love, Sai &amp; Harshitha</p>
+          </Reveal>
         </section>
         <SaveTheDate marriage={marriage} countdownTarget={countdownTarget} />
       </main>

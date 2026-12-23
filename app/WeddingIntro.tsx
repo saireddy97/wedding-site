@@ -22,9 +22,11 @@ function WeddingCountdown({ target }: { target: string }) {
 export function MobileWeddingCountdown({ target }: { target: string }) {
   return (
     <section className={styles.mobileCountdown} aria-label="Wedding countdown">
-      <div className={styles.mobileCountdownPanel}>
-        <WeddingCountdown target={target} />
-      </div>
+      <Reveal>
+        <div className={styles.mobileCountdownPanel}>
+          <WeddingCountdown target={target} />
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -122,11 +124,15 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
 export function OurStory() {
   return (
     <section className={styles.story} aria-labelledby="our-story">
-      <div className={styles.storyOrnament} aria-hidden="true"><span /></div>
-      <h2 id="our-story" className="font-display">Our Story</h2>
-      <p className="font-display">
-        Our engagement marked the beginning of a new chapter together. Now we’re looking forward to our wedding day and to celebrating it with the people who mean the most to us.
-      </p>
+      <Reveal>
+        <div className={styles.storyOrnament} aria-hidden="true"><span /></div>
+        <h2 id="our-story" className="font-display">Our Story</h2>
+      </Reveal>
+      <Reveal delay={0.12}>
+        <p className="font-display">
+          Our engagement marked the beginning of a new chapter together. Now we’re looking forward to our wedding day and to celebrating it with the people who mean the most to us.
+        </p>
+      </Reveal>
     </section>
   );
 }

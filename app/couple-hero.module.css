@@ -72,17 +72,26 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .photo { animation: portrait-in 1.25s cubic-bezier(.2, .65, .3, 1) both; }
-  .names { animation: copy-in .75s .12s ease-out both; }
+  .together { animation: copy-in .65s .08s ease-out both; }
+  .names { animation: copy-in .82s .19s cubic-bezier(.2, .75, .3, 1) both; }
+  .announcement { animation: copy-in .65s .37s ease-out both; }
+  .weddingDay { animation: copy-in .65s .49s ease-out both; }
+  .countdownValue { animation: countdown-turn .38s ease-out both; }
 }
 
 @keyframes portrait-in {
-  from { opacity: .65; transform: scale(1.035); }
+  from { opacity: 0; transform: scale(1.065); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes copy-in {
   from { opacity: 0; transform: translateY(.65rem); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes countdown-turn {
+  from { opacity: .5; transform: perspective(12rem) rotateX(-48deg) translateY(.15em); }
+  to { opacity: 1; transform: perspective(12rem) rotateX(0) translateY(0); }
 }
 
 @media (min-width: 768px) {
@@ -169,5 +178,7 @@
   line-height: 1;
   font-variant-numeric: tabular-nums lining-nums;
 }
+
+.countdownValue { display: inline-block; }
 
 .countdownComplete { font-size: .875rem; }

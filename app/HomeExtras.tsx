@@ -33,7 +33,11 @@ export function Countdown({ target }: { target: string }) {
           {units.map(({ label, value }) => (
             <div key={label} className={styles.unit}>
               <dt>{label}</dt>
-              <dd className="font-display">{remaining === null ? "–" : String(value).padStart(2, "0")}</dd>
+              <dd className="font-display">
+                <span key={remaining === null ? "pending" : value} className={styles.countdownValue}>
+                  {remaining === null ? "–" : String(value).padStart(2, "0")}
+                </span>
+              </dd>
             </div>
           ))}
         </dl>

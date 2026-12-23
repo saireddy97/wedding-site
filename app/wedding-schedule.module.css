@@ -333,10 +333,16 @@
   .tile:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--medallion-line); }
   .tile:is(:hover, :focus-visible) .illustration { transform: translateY(-2px); }
   .tile:is(:hover, :focus-visible) .tileAction span { transform: translate(2px, -2px); }
-  .dialog[open] { animation: invite-in .22s ease-out; }
+  .dialog[open] { animation: invite-in .38s cubic-bezier(.2, .75, .3, 1) both; }
+  .dialog[open] .inviteActions { animation: invite-actions-in .3s .14s ease-out both; }
 }
 
 @keyframes invite-in {
-  from { opacity: 0; transform: translateY(.5rem); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(1rem) scale(.965); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes invite-actions-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
