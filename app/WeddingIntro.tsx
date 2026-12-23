@@ -10,6 +10,23 @@ const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DAY_MS = 86_400_000;
 const HEART_PATH = "M12 21s-7.5-4.6-9.4-9.1C1.2 8.6 3.3 5 6.9 5c2 0 3.4 1.1 4.1 2.2C11.7 6.1 13.1 5 15.1 5c3.6 0 5.7 3.6 4.3 6.9C19.5 16.4 12 21 12 21z";
 
+function WeddingCountdown({ target }: { target: string }) {
+  return (
+    <>
+      <Countdown target={target} />
+      <p className={styles.untilText}>Until we get married!</p>
+    </>
+  );
+}
+
+export function MobileWeddingCountdown({ target }: { target: string }) {
+  return (
+    <section className={styles.mobileCountdown} aria-label="Wedding countdown">
+      <WeddingCountdown target={target} />
+    </section>
+  );
+}
+
 export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeEvent; countdownTarget?: string | null }) {
   const date = marriage?.date ? new Date(`${marriage.date}T00:00:00Z`) : null;
   const weddingDate = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === marriage?.date ? date : null;
@@ -73,8 +90,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
 
         {countdownTarget ? (
           <div className={styles.splitRight}>
-            <Countdown target={countdownTarget} />
-            <p className={styles.untilText}>Until we get married!</p>
+            <WeddingCountdown target={countdownTarget} />
           </div>
         ) : null}
       </div>
