@@ -33,7 +33,7 @@ export default function Home() {
               <p className="text-xs font-semibold uppercase tracking-[0.24em]">Just</p>
               <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
             </div>
-            <div className="my-10">
+            <div className="my-10 rounded-2xl border border-gold/60 px-6 py-8 shadow-md">
               <Countdown target={ceremony.toISOString()} />
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
