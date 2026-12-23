@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { PreludeEvent } from "../lib/prelude-types";
+import { eventAppleCalendarUrl, eventCalendarUrl } from "../lib/wedding-links";
 import { ceremonyStart } from "../lib/wedding-time";
 import { Countdown } from "./HomeExtras";
 import { Reveal } from "./events/Reveal";
@@ -14,6 +15,8 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
   const weddingDate = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === marriage?.date ? date : null;
   const start = weddingDate ? ceremonyStart(marriage?.date, marriage?.time) : null;
   const time = start?.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+  const calendarUrl = marriage && weddingDate ? eventCalendarUrl(marriage) : null;
+  const appleCalendarUrl = marriage && weddingDate ? eventAppleCalendarUrl(marriage) : null;
 
   let monthLabel = "";
   let week: { day: number; isWedding: boolean }[] = [];
@@ -74,6 +77,12 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
           </div>
         ) : null}
       </div>
+      {calendarUrl && appleCalendarUrl ? (
+        <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
+          <a className={styles.calendarLink} href={calendarUrl} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <a className={styles.calendarLink} href={appleCalendarUrl} download="sai-and-harshitha-wedding.ics">Apple / Outlook</a>
+        </div>
+      ) : null}
       </Reveal>
     </section>
   );
