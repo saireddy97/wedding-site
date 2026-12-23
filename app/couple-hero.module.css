@@ -139,7 +139,7 @@
   }
 
   .names { font-size: clamp(3rem, 12.2vw, 5.5rem); }
-  .announcement { margin-top: 1.75rem; font-size: clamp(.8rem, 3.4vw, 1rem); }
+  .announcement { margin-top: 2.5rem; font-size: clamp(.8rem, 3.4vw, 1rem); }
 }
 
 .clock {
