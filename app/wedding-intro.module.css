@@ -271,3 +271,39 @@
   letter-spacing: .04em;
   text-transform: uppercase;
 }
+
+.splitRow {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 64rem;
+  margin: 2.5rem auto 0;
+}
+
+.splitLeft,
+.splitRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.untilText {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+@media (min-width: 768px) {
+  .splitRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+
+  .splitLeft {
+    padding-right: 3rem;
+    border-right: 1px solid rgb(184 137 47 / .35);
+  }
+
+  .splitRight { padding-left: 3rem; }
+}

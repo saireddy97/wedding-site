@@ -1,8 +1,7 @@
 import { PRELUDE_EVENTS } from "../lib/prelude-events";
 import { ceremonyStart } from "../lib/wedding-time";
 import { CoupleHero } from "./CoupleHero";
-import { Countdown } from "./HomeExtras";
-import { OurStory, SaveTheDate } from "./WeddingIntro";
+import { SaveTheDate, OurStory } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
 import { WeddingSchedule } from "./WeddingSchedule";
 
@@ -26,19 +25,7 @@ export default function Home() {
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
-        <div className="mx-auto flex max-w-6xl flex-col items-center md:flex-row md:items-center md:justify-center">
-          <div className="w-full md:w-1/2">
-            <SaveTheDate marriage={marriage} />
-          </div>
-          {ceremony ? (
-            <div className="my-12 w-full px-6 md:my-0 md:w-1/2">
-              <div className="my-8">
-                <Countdown target={ceremony.toISOString()} />
-              </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em]">Until we get married!</p>
-            </div>
-          ) : null}
-        </div>
+        <SaveTheDate marriage={marriage} countdownTarget={ceremony?.toISOString() ?? null} />
         <OurStory />
 
         <WeddingSchedule events={publicEvents} />

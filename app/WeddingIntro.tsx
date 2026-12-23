@@ -1,13 +1,14 @@
 import Image from "next/image";
 import type { PreludeEvent } from "../lib/prelude-types";
 import { ceremonyStart } from "../lib/wedding-time";
+import { Countdown } from "./HomeExtras";
 import styles from "./wedding-intro.module.css";
 
 const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DAY_MS = 86_400_000;
 const HEART_PATH = "M12 21s-7.5-4.6-9.4-9.1C1.2 8.6 3.3 5 6.9 5c2 0 3.4 1.1 4.1 2.2C11.7 6.1 13.1 5 15.1 5c3.6 0 5.7 3.6 4.3 6.9C19.5 16.4 12 21 12 21z";
 
-export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
+export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeEvent; countdownTarget?: string | null }) {
   const date = marriage?.date ? new Date(`${marriage.date}T00:00:00Z`) : null;
   const weddingDate = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === marriage?.date ? date : null;
   const start = weddingDate ? ceremonyStart(marriage?.date, marriage?.time) : null;
@@ -39,27 +40,38 @@ export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
         />
       </h2>
 
-      {weddingDate ? (
-        <div className={styles.calendar}>
-          <p className={styles.calMonth}>{monthLabel}</p>
-          <div className={styles.calWeekdays}>
-            {weekdayLabels.map((label) => <span key={label}>{label}</span>)}
-          </div>
-          <div className={styles.calDays}>
-            {week.map(({ day, isWedding }) => (
-              <span key={day} className={styles.calDay}>
-                {isWedding ? (
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.heart}>
-                    <path d={HEART_PATH} fill="currentColor" />
-                  </svg>
-                ) : null}
-                <span className={styles.dayNum}>{day}</span>
-              </span>
-            ))}
-          </div>
-          {time ? <p className={styles.calTime}><span aria-hidden="true">🕥</span> {time}</p> : null}
+      <div className={styles.splitRow}>
+        <div className={styles.splitLeft}>
+          {weddingDate ? (
+            <div className={styles.calendar}>
+              <p className={styles.calMonth}>{monthLabel}</p>
+              <div className={styles.calWeekdays}>
+                {weekdayLabels.map((label) => <span key={label}>{label}</span>)}
+              </div>
+              <div className={styles.calDays}>
+                {week.map(({ day, isWedding }) => (
+                  <span key={day} className={styles.calDay}>
+                    {isWedding ? (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.heart}>
+                        <path d={HEART_PATH} fill="currentColor" />
+                      </svg>
+                    ) : null}
+                    <span className={styles.dayNum}>{day}</span>
+                  </span>
+                ))}
+              </div>
+              {time ? <p className={styles.calTime}><span aria-hidden="true">🕥</span> {time}</p> : null}
+            </div>
+          ) : <p>Wedding date to be announced</p>}
         </div>
-      ) : <p>Wedding date to be announced</p>}
+
+        {countdownTarget ? (
+          <div className={styles.splitRight}>
+            <Countdown target={countdownTarget} />
+            <p className={styles.untilText}>Until we get married!</p>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
