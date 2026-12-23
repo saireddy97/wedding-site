@@ -1,117 +1,128 @@
 .save {
-  padding: clamp(2.75rem, 7vw, 6rem) 1rem;
+  padding: clamp(2.75rem, 7vw, 5.5rem) 1rem;
   background: #faf4e8;
   color: #743140;
   text-align: center;
 }
 
-.saveLayout {
-  display: grid;
-  align-items: center;
-  max-width: 52rem;
-  margin: clamp(1.45rem, 3vw, 2.25rem) auto 0;
-  padding: clamp(1.15rem, 3.8vw, 2.65rem);
+.saveCard {
+  width: min(100%, 31rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1.1rem, 6vw, 3.45rem);
   border: 1px solid #d0a9a0;
-  border-radius: 1.5rem;
+  border-radius: .5rem;
+  background: #faf4e8;
+  box-shadow: 0 .75rem 2rem rgb(116 49 64 / .07);
 }
 
-.saveCopy { text-align: center; }
-
-.save h2, .story h2 {
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -.035em;
+.saveTitle {
+  margin-bottom: 1.5rem;
+  font-size: clamp(3.2rem, 12vw, 5.65rem);
+  font-weight: 400;
+  line-height: .9;
 }
 
-.date {
-  display: block;
-  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
-  line-height: 1.25;
-}
-
-.date span {
-  display: block;
-  margin-top: .4rem;
-  font-family: var(--font-inter), sans-serif;
-  font-size: .8rem;
-  font-weight: 600;
-}
-
-.calendarLink {
-  display: inline-flex;
+.saveTitle span {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
-  min-height: 2.75rem;
-  margin-top: 1.25rem;
-  padding: .55rem 1.2rem;
-  border-radius: 100px;
-  background: #743140;
-  color: #fff8ef;
-  font-size: .85rem;
-  font-weight: 600;
+  gap: .22em;
+  margin: .08em auto 0;
 }
 
-.calendarLink:hover { background: #5e2431; }
-.calendarLink:focus-visible { outline: 2px solid #743140; outline-offset: 4px; }
-
-.calendarCard {
-  width: min(100%, 25rem);
-  margin: 1.35rem auto 0;
-  padding-top: 1.35rem;
-  border-top: 1px solid #dbc0b5;
+.saveTitle span::before,
+.saveTitle span::after {
+  width: clamp(1.6rem, 10vw, 4rem);
+  height: 1px;
+  border-radius: 50%;
+  background: #b99594;
+  content: "";
 }
 
 .calendar {
-  width: 100%;
+  width: min(100%, 22rem);
+  margin-inline: auto;
   table-layout: fixed;
   border-collapse: collapse;
-  text-align: center;
 }
 
 .calendar caption {
-  padding-bottom: .75rem;
-  border-bottom: 1px solid #e8d1c6;
-  font-size: clamp(1.85rem, 4vw, 2.7rem);
-  line-height: 1.1;
+  padding-bottom: .65rem;
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .calendar th {
-  padding: .75rem 0 .4rem;
-  font-size: .67rem;
+  padding: .45rem 0;
+  color: #755459;
+  font-family: var(--font-inter), sans-serif;
+  font-size: .66rem;
   font-weight: 600;
 }
 
-.calendar td { height: clamp(2rem, 8vw, 2.8rem); font-size: .85rem; }
+.calendar td {
+  height: clamp(2.25rem, 7vw, 2.75rem);
+  font-size: 1.1rem;
+}
 
 .weddingDay {
+  position: relative;
   display: inline-grid;
   place-items: center;
   min-width: 2rem;
   min-height: 2rem;
-  border-radius: 50%;
-  background: #743140;
-  color: #fff8ef;
+  color: #682935;
 }
 
-.calendarKey {
+.dateHeart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -47%);
+  color: #986922;
+  font: 400 clamp(2.35rem, 8vw, 3rem)/1 Georgia, serif;
+  pointer-events: none;
+}
+
+.date {
+  display: block;
+  margin-top: .85rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.calendarActions {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: .5rem;
-  margin-top: .75rem;
-  padding-top: .75rem;
-  border-top: 1px solid #e8d1c6;
-  font-size: .75rem;
+  gap: .65rem;
+  margin-top: .9rem;
+}
+
+.calendarLink {
+  display: inline-grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: .55rem 1.05rem;
+  border: 1px solid #743140;
+  border-radius: 100px;
+  background: #743140;
+  color: #fff8ef;
+  font-size: .82rem;
   font-weight: 600;
 }
 
-.calendarKey span {
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: #743140;
+.calendarLink + .calendarLink {
+  background: #faf4e8;
+  color: #743140;
 }
+
+.calendarLink:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.calendarLink:focus-visible { outline: 2px solid #743140; outline-offset: 4px; }
+
 
 .story {
   padding: clamp(3.75rem, 8vw, 7rem) 1.25rem;
@@ -149,16 +160,4 @@
   height: .4rem;
   transform: rotate(45deg);
   background: #743140;
-}
-
-@media (min-width: 768px) {
-  .saveLayout:has(.calendarCard) { grid-template-columns: 1fr 1fr; }
-  .saveLayout:has(.calendarCard) .saveCopy { padding-inline-end: clamp(1.1rem, 4vw, 2.75rem); }
-  .calendarCard {
-    width: 100%;
-    margin: 0;
-    padding: 0 0 0 clamp(1.1rem, 4vw, 2.75rem);
-    border-top: 0;
-    border-inline-start: 1px solid #dbc0b5;
-  }
 }
