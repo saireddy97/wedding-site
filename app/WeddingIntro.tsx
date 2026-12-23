@@ -14,7 +14,6 @@ function WeddingMonth({ date }: { date: Date }) {
   const day = date.getUTCDate();
   const offset = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
   const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const weekCount = Math.ceil((offset + lastDay) / 7);
   const caption = date.toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
@@ -24,7 +23,7 @@ function WeddingMonth({ date }: { date: Date }) {
         <tr>{weekdays.map(([short, full]) => <th key={short} scope="col" abbr={full}>{short}</th>)}</tr>
       </thead>
       <tbody>
-        {Array.from({ length: weekCount }, (_, week) => (
+        {[Math.floor((offset + day - 1) / 7)].map((week) => (
           <tr key={week}>
             {weekdays.map(([short], index) => {
               const number = week * 7 + index - offset + 1;
