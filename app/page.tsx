@@ -26,16 +26,12 @@ export default function Home() {
       <WeddingHeader current="home" />
       <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
         <CoupleHero date={marriage?.date} />
-        <div className="mx-auto flex max-w-6xl flex-col items-center md:flex-row md:justify-center">
+        <div className="mx-auto flex max-w-6xl flex-col items-center md:flex-row md:items-center md:justify-center">
           <div className="w-full md:w-1/2">
             <SaveTheDate />
           </div>
           {ceremony ? (
             <div className="my-12 w-full px-6 md:my-0 md:w-1/2">
-              <div className="flex items-center justify-center gap-4">
-                <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
-                <span aria-hidden className="h-px w-16 bg-gold/70 sm:w-24" />
-              </div>
               <div className="my-8">
                 <Countdown target={ceremony.toISOString()} />
               </div>
