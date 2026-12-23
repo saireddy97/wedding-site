@@ -3,66 +3,38 @@ import { eventAppleCalendarUrl, eventCalendarUrl } from "../lib/wedding-links";
 import { ceremonyStart } from "../lib/wedding-time";
 import styles from "./wedding-intro.module.css";
 
-const weekdays = [
-  ["Mon", "Monday"], ["Tue", "Tuesday"], ["Wed", "Wednesday"],
-  ["Thu", "Thursday"], ["Fri", "Friday"], ["Sat", "Saturday"], ["Sun", "Sunday"],
-];
-
-function WeddingMonth({ date }: { date: Date }) {
-  const year = date.getUTCFullYear();
-  const month = date.getUTCMonth();
-  const day = date.getUTCDate();
-  const offset = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
-  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const caption = date.toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
-
-  return (
-    <table className={`${styles.calendar} font-display`}>
-      <caption>{caption}</caption>
-      <thead>
-        <tr>{weekdays.map(([short, full]) => <th key={short} scope="col" abbr={full}>{short}</th>)}</tr>
-      </thead>
-      <tbody>
-        {[Math.floor((offset + day - 1) / 7)].map((week) => (
-          <tr key={week}>
-            {weekdays.map(([short], index) => {
-              const number = week * 7 + index - offset + 1;
-              return (
-                <td key={short}>
-                  {number === day ? (
-                    <strong className={styles.weddingDay}>
-                      <span className={styles.dateHeart} aria-hidden="true">♡</span>
-                      {number}<span className="sr-only">, Wedding day</span>
-                    </strong>
-                  ) : number > 0 && number <= lastDay ? number : null}
-                </td>
-              );
-            })}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 export function SaveTheDate({ marriage }: { marriage?: PreludeEvent }) {
   const date = marriage?.date ? new Date(`${marriage.date}T00:00:00Z`) : null;
   const weddingDate = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === marriage?.date ? date : null;
   const start = weddingDate ? ceremonyStart(marriage?.date, marriage?.time) : null;
   const calendarUrl = marriage && weddingDate ? eventCalendarUrl(marriage) : null;
   const appleCalendarUrl = marriage && weddingDate ? eventAppleCalendarUrl(marriage) : null;
+  const weekday = weddingDate?.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+  const month = weddingDate?.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+  const day = weddingDate?.getUTCDate();
+  const time = start?.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
 
   return (
     <section className={styles.save} aria-labelledby="save-the-date">
       <div className={styles.saveBody}>
         <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
         <h2 id="save-the-date" className="font-script">Save the Date</h2>
-        {weddingDate ? <WeddingMonth date={weddingDate} /> : <p>Wedding date to be announced</p>}
-        {start ? (
-          <time className={styles.date} dateTime={start.toISOString()}>
-            {start.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST
-          </time>
-        ) : null}
+        {weekday && month && day ? (
+          <div className={styles.dateRow}>
+            <span className={styles.weekday}>{weekday}</span>
+            <span className={styles.rule} aria-hidden="true" />
+            <span className={styles.monthDay}>
+              <span className={styles.month}>{month}</span>
+              <span className={styles.dayNum}>{day}</span>
+            </span>
+            {time ? (
+              <>
+                <span className={styles.rule} aria-hidden="true" />
+                <time className={styles.timeText} dateTime={start?.toISOString()}>At {time}</time>
+              </>
+            ) : null}
+          </div>
+        ) : <p>Wedding date to be announced</p>}
       </div>
       {calendarUrl && appleCalendarUrl ? (
         <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
