@@ -389,7 +389,31 @@
     text-align: center;
   }
 
-  .mobileCountdown dl { max-width: 28rem; margin-inline: auto; }
+  .mobileCountdownPanel {
+    width: min(100%, 28rem);
+    margin-inline: auto;
+    padding: .85rem .75rem .65rem;
+    border: 1px solid #dcc6ac;
+    border-radius: 1.15rem;
+    background: linear-gradient(155deg, #fff8ea 8%, #f3ead8 57%, #e8d7bf);
+    box-shadow: inset 0 1px 0 #fffdf5, 0 3px 0 #ddc6aa, 0 9px 20px rgb(109 76 48 / .13);
+  }
+
+  .mobileCountdownPanel dl { gap: clamp(.3rem, 2vw, .75rem); }
+
+  .mobileCountdownPanel dl > div + div { border-inline-start: 0; }
+
+  .mobileCountdownPanel dl dd {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: clamp(3.3rem, 11vw, 4.25rem);
+    padding: .2rem;
+    border: 1px solid #dfc7ad;
+    border-radius: .65rem;
+    background: linear-gradient(180deg, #fffcf3, #f4e8d6);
+    box-shadow: inset 0 1px 0 #fffdf5, 0 2px 0 #e0caae, 0 4px 6px rgb(109 76 48 / .12);
+  }
   .mobileCountdown .untilText { margin-top: .75rem; }
   .splitLeft { width: 100%; margin-top: 1rem; }
 }

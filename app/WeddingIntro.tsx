@@ -22,7 +22,9 @@ function WeddingCountdown({ target }: { target: string }) {
 export function MobileWeddingCountdown({ target }: { target: string }) {
   return (
     <section className={styles.mobileCountdown} aria-label="Wedding countdown">
-      <WeddingCountdown target={target} />
+      <div className={styles.mobileCountdownPanel}>
+        <WeddingCountdown target={target} />
+      </div>
     </section>
   );
 }
