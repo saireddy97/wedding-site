@@ -218,6 +218,7 @@
 
 .calMonth {
   font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: clamp(1.1rem, 2.6vw, 1.5rem);
   letter-spacing: .32em;
   text-transform: uppercase;
@@ -269,6 +270,7 @@
 .calTime {
   margin-top: 1.25rem;
   font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: clamp(1.4rem, 3.4vw, 1.9rem);
   letter-spacing: .04em;
   text-transform: uppercase;
