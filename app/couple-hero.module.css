@@ -40,15 +40,23 @@
   filter: brightness(1.05);
 }
 
-.together,
-.announcement {
-  font-size: clamp(.65rem, 1.05vw, .85rem);
-  font-weight: 600;
-  letter-spacing: .24em;
-  text-transform: uppercase;
+.together {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--maroon);
 }
 
-.announcement { font-weight: 400; color: #83434f; }
+.announcement {
+  font-size: clamp(.65rem, 1.05vw, .85rem);
+  font-weight: 400;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #83434f;
+}
 
 .names {
   margin: .65rem 0 .4rem;
