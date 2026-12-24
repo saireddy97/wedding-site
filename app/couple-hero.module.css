@@ -42,12 +42,12 @@
 
 .together {
   font-family: var(--font-pinyon), cursive;
-  font-size: clamp(2.3rem, 3.8vw, 3.7rem);
+  font-size: clamp(1.15rem, 1.9vw, 1.85rem);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: normal;
   text-transform: none;
-  color: var(--maroon);
+  color: #000;
 }
 
 .announcement {
