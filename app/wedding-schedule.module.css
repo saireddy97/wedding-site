@@ -233,7 +233,7 @@
   .medallion[data-ceremony="marriage"] { --poster-color: #eac6c3; }
 
   .ceremonyName {
-    inset: 10% .2rem auto;
+    inset: 13% .2rem auto;
     font-size: clamp(.95rem, 14cqw, 2.4rem);
   }
 
