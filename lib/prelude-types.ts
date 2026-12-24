@@ -10,6 +10,7 @@ export type PreludeEvent = {
   title: string;
   date: string | null; // YYYY-MM-DD, null = to be announced
   time: string;
+  googleCalendarTime?: string;
   venue: string;
   venueLabel?: string;
   details: string;

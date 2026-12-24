@@ -383,12 +383,23 @@
 }
 
 .venue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
   max-width: 40ch;
   margin: 1rem auto 0;
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   line-height: 1.5;
   text-wrap: balance;
+}
+
+.venuePin {
+  flex: none;
+  width: .95em;
+  height: 1.2em;
+  color: var(--maroon);
 }
 
 .splitRow {
@@ -425,6 +436,7 @@
   }
 
   .splitRight { padding-left: 3.5rem; }
+  .venue { margin-top: 1.75rem; }
 }
 
 .splitRight dl > div { gap: .55rem; }

@@ -11,15 +11,15 @@ function calendarStamp(date: Date): string {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 }
 
-function eventCalendarTimes(event: PreludeEvent): { start: string; end: string } | null {
-  const start = ceremonyStart(event.date, event.time);
+function eventCalendarTimes(event: PreludeEvent, time = event.time): { start: string; end: string } | null {
+  const start = ceremonyStart(event.date, time);
   if (!start) return null;
   const end = new Date(start.getTime() + 3 * 3_600_000);
   return { start: calendarStamp(start), end: calendarStamp(end) };
 }
 
 export function eventCalendarUrl(event: PreludeEvent): string | null {
-  const times = eventCalendarTimes(event);
+  const times = eventCalendarTimes(event, event.googleCalendarTime);
   if (!times) return null;
   const query = new URLSearchParams({
     action: "TEMPLATE",

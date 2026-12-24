@@ -59,6 +59,7 @@ const EVENTS: PreludeEvent[] = [
     title: "Marriage",
     date: "2027-02-21",
     time: "10:30 AM",
+    googleCalendarTime: "10:00 AM",
     venue: "LV Convention, Suchitra Rd, Beside Spring Fields Colony, Hyderabad",
     venueLabel: "LV Convention, Suchitra Rd, Hyderabad",
     details: "",

@@ -99,7 +99,19 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
           </div>
         ) : null}
       </div>
-      {venue ? <p className={styles.venue}>{venue}</p> : null}
+      {venue ? (
+        <p className={styles.venue}>
+          <svg aria-hidden="true" viewBox="0 0 24 29" className={styles.venuePin}>
+            <path
+              fill="currentColor"
+              fillRule="evenodd"
+              d="M12 1C6.5 1 2 5.4 2 11c0 6.3 5.7 12.2 9.2 16.5a1 1 0 0 0 1.6 0C16.3 23.2 22 17.3 22 11 22 5.4 17.5 1 12 1Zm0 5a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Z"
+            />
+            <path d="M5 10a7.4 7.4 0 0 1 7-6.5" fill="none" stroke="#fff9f0" strokeOpacity=".35" strokeWidth="1.25" strokeLinecap="round" />
+          </svg>
+          <span>{venue}</span>
+        </p>
+      ) : null}
       </div>
       {calendarUrl || directionsUrl ? (
         <div className={styles.calendarActions} role="group" aria-label="Wedding links">
