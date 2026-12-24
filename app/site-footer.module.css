@@ -22,3 +22,27 @@
   text-transform: uppercase;
   color: #7a4a55;
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem clamp(1.25rem, 4vw, 2.25rem);
+  margin-top: 1.5rem;
+}
+
+.links a {
+  font-size: .85rem;
+  font-weight: 500;
+  color: #643440;
+  text-decoration: none;
+  padding-block: .5rem;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: #8c6a24;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .4em;
+}
