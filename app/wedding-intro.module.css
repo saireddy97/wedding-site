@@ -472,6 +472,8 @@
 .saveContent { zoom: .85; }
 
 @media (max-width: 767px) {
+  .save { padding-top: calc(var(--save-padding) - 1.25rem); }
+
   .saveContent { display: flex; flex-direction: column; align-items: center; }
   .splitRow { display: contents; }
   .splitRight { display: none; }
