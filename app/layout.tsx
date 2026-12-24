@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alex_Brush, Cormorant_Garamond, Inter, Pinyon_Script } from "next/font/google";
+import { Alex_Brush, Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -13,12 +13,6 @@ const script = Alex_Brush({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-alex-brush",
-});
-
-const tagline = Pinyon_Script({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-pinyon",
 });
 
 const body = Inter({
@@ -47,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${script.variable} ${tagline.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${script.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );
