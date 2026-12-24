@@ -25,7 +25,7 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
   const previews = events.map((event) => {
     const art = ceremonyArt[event.id];
     return (
-      <span className={styles.medallion} data-ceremony={event.id} aria-hidden="true">
+      <span className={styles.medallion} aria-hidden="true">
         <span className={`font-script ${styles.ceremonyName}`}>
           {ceremonyTitle(event)}
         </span>
