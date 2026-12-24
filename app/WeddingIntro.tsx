@@ -61,8 +61,8 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
         <Image
           src="/save-the-date-heading.png"
           alt="Save the Date"
-          width={1080}
-          height={282}
+          width={854}
+          height={133}
           sizes="(max-width: 767px) 100vw, 48rem"
           className={styles.saveImage}
         />

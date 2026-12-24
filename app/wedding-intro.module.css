@@ -307,7 +307,7 @@
 .saveImage {
   display: block;
   flex: 0 1 auto;
-  width: min(calc(100% - 4.5rem), 36rem);
+  width: min(calc(100% - 4.5rem), 28.5rem);
   height: auto;
   margin-inline: 0;
 }
