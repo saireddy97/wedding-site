@@ -32,12 +32,12 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
 
       {events.length ? (
         <Reveal delay={0.1}>
-          <ScheduleGallery titles={events.map(ceremonyTitle)}>
+          <ScheduleGallery eventCount={events.length}>
             {events.map((event) => {
               const art = ceremonyArt[event.id];
               const invite = INVITE_IMAGES[event.id];
               const illustration = (
-                <span className={styles.medallion} aria-hidden="true">
+                <span className={styles.medallion} data-ceremony={event.id} aria-hidden="true">
                   <span className={`font-script ${styles.ceremonyName}`}>
                     {ceremonyTitle(event)}
                   </span>
@@ -47,7 +47,7 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
                     draggable={false}
                     width={560}
                     height={art ? 626 : 560}
-                    sizes="(max-width: 639px) min(calc(100vw - 4.25rem), 24rem), 288px"
+                    sizes="(max-width: 639px) 40vw, 288px"
                     className={art ? styles.illustration : styles.monogram}
                   />
                 </span>

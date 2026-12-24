@@ -70,7 +70,6 @@
 }
 
 .galleryControls[hidden] { display: none; }
-.galleryDots { display: none; }
 
 .galleryControls button {
   display: grid;
@@ -122,47 +121,60 @@
 .tileAction span { font-size: .9rem; }
 
 @media (max-width: 639px) {
-  .gallery { max-width: 26rem; }
-  .galleryViewport { overflow: clip; }
-  .galleryTrack {
-    gap: 0;
-    overflow: visible;
-    padding: 0;
-    scroll-snap-type: none;
-    touch-action: pan-y pinch-zoom;
-    transform: translateX(calc(var(--slide-offset) + var(--swipe-x, 0px)));
-  }
-  .galleryItem { padding: .6rem .5rem .85rem; }
-  .galleryTrack[data-dragging] { user-select: none; }
-  .galleryControls { display: none; }
-  .galleryDots {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: .35rem;
-  }
-  .galleryDots button {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-  .galleryDots button::before {
-    width: .55rem;
-    height: .55rem;
-    border: 1px solid var(--schedule-maroon);
-    border-radius: 50%;
-    content: "";
-  }
-  .galleryDots button[aria-current="true"]::before {
-    background: var(--schedule-maroon);
-  }
-}
+  .gallery { margin-inline: -1rem; }
 
-@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
-  .galleryTrack:not([data-dragging]) { transition: transform .36s cubic-bezier(.22, .8, .3, 1); }
+  .galleryTrack {
+    --gallery-gap: .75rem;
+    grid-auto-columns: calc((100% - 2 * var(--gallery-gap)) / 2.28);
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .galleryControls { display: none; }
+
+  .tile {
+    align-content: start;
+    gap: .55rem;
+    padding: 0;
+    border: 0;
+    border-radius: .9rem;
+    background: transparent;
+  }
+
+  .medallion {
+    --poster-color: #f1dacf;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid rgb(116 49 64 / .15);
+    border-radius: .9rem;
+    background: radial-gradient(ellipse at 50% 52%, #fff8ec 0%, transparent 70%),
+      linear-gradient(165deg, #fcf1e4, var(--poster-color));
+  }
+
+  .medallion[data-ceremony="haldi"] { --poster-color: #f2d696; }
+  .medallion[data-ceremony="sangeet"] { --poster-color: #c9d8de; }
+  .medallion[data-ceremony="pellikuturu"] { --poster-color: #d5dfc8; }
+  .medallion[data-ceremony="marriage"] { --poster-color: #eac6c3; }
+  .medallion::before, .medallion::after { content: none; }
+
+  .ceremonyName {
+    inset: 10% .2rem auto;
+    font-size: clamp(.95rem, 14cqw, 1.85rem);
+  }
+
+  .illustration {
+    position: absolute;
+    inset: auto 0 0;
+  }
+
+  .tileAction {
+    justify-content: flex-start;
+    gap: .35rem;
+    padding: 0 .12rem .3rem;
+    border: 0;
+    font-size: .72rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -176,7 +188,6 @@
 
 .tile:focus-visible,
 .galleryControls button:focus-visible,
-.galleryDots button:focus-visible,
 .inviteAction:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--schedule-maroon);
