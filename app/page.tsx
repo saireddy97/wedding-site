@@ -3,6 +3,7 @@ import { ceremonyStart } from "../lib/wedding-time";
 import { CoupleHero } from "./CoupleHero";
 import { MobileWeddingCountdown, OurStory, SaveTheDate } from "./WeddingIntro";
 import { WeddingHeader } from "./WeddingHeader";
+import { SiteFooter } from "./SiteFooter";
 import { WeddingSchedule } from "./WeddingSchedule";
 
 export default function Home() {
@@ -13,7 +14,7 @@ export default function Home() {
   return (
     <>
       <WeddingHeader current="home" />
-      <main className="min-h-screen bg-cream pb-20 text-center text-maroon">
+      <main className="min-h-screen bg-cream text-center text-maroon">
         <CoupleHero date={marriage?.date} />
         {countdownTarget ? <MobileWeddingCountdown target={countdownTarget} /> : null}
         <OurStory />
@@ -22,6 +23,7 @@ export default function Home() {
 
         <SaveTheDate marriage={marriage} countdownTarget={countdownTarget} />
       </main>
+      <SiteFooter />
     </>
   );
 }
