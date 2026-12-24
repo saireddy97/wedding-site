@@ -224,7 +224,7 @@
 
 @media (max-width: 767px) {
   .story {
-    padding: clamp(2.35rem, 8vw, 3.25rem) 1rem;
+    padding: clamp(2.35rem, 8vw, 3.25rem) 1rem 1.15rem;
   }
 
   .storyLayout {

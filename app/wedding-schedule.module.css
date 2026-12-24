@@ -194,7 +194,7 @@
 }
 
 @media (max-width: 639px) {
-  .schedule { padding-top: 3rem; }
+  .schedule { padding-top: 2rem; }
 
   .gallery { margin-inline: -1rem; }
 
