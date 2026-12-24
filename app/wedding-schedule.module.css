@@ -231,7 +231,6 @@
   .medallion[data-ceremony="sangeet"] { --poster-color: #c9d8de; }
   .medallion[data-ceremony="pellikuturu"] { --poster-color: #d5dfc8; }
   .medallion[data-ceremony="marriage"] { --poster-color: #eac6c3; }
-  .medallion::before, .medallion::after { content: none; }
 
   .ceremonyName {
     inset: 10% .2rem auto;
