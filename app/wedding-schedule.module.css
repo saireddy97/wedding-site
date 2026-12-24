@@ -61,6 +61,7 @@
 
 .galleryTrack::-webkit-scrollbar { display: none; }
 .galleryItem { min-width: 0; scroll-snap-align: start; }
+.loopPreview { display: none; }
 
 .galleryControls {
   display: flex;
@@ -119,63 +120,6 @@
 }
 
 .tileAction span { font-size: .9rem; }
-
-@media (max-width: 639px) {
-  .gallery { margin-inline: -1rem; }
-
-  .galleryTrack {
-    --gallery-gap: .75rem;
-    grid-auto-columns: calc((100% - 2 * var(--gallery-gap)) / 2.28);
-    padding-inline: 1rem;
-    scroll-padding-inline: 1rem;
-    scroll-snap-type: x proximity;
-  }
-
-  .galleryControls { display: none; }
-
-  .tile {
-    align-content: start;
-    gap: .55rem;
-    padding: 0;
-    border: 0;
-    border-radius: .9rem;
-    background: transparent;
-  }
-
-  .medallion {
-    --poster-color: #f1dacf;
-    aspect-ratio: 2 / 3;
-    overflow: hidden;
-    border: 1px solid rgb(116 49 64 / .15);
-    border-radius: .9rem;
-    background: radial-gradient(ellipse at 50% 52%, #fff8ec 0%, transparent 70%),
-      linear-gradient(165deg, #fcf1e4, var(--poster-color));
-  }
-
-  .medallion[data-ceremony="haldi"] { --poster-color: #f2d696; }
-  .medallion[data-ceremony="sangeet"] { --poster-color: #c9d8de; }
-  .medallion[data-ceremony="pellikuturu"] { --poster-color: #d5dfc8; }
-  .medallion[data-ceremony="marriage"] { --poster-color: #eac6c3; }
-  .medallion::before, .medallion::after { content: none; }
-
-  .ceremonyName {
-    inset: 10% .2rem auto;
-    font-size: clamp(.95rem, 14cqw, 1.85rem);
-  }
-
-  .illustration {
-    position: absolute;
-    inset: auto 0 0;
-  }
-
-  .tileAction {
-    justify-content: flex-start;
-    gap: .35rem;
-    padding: 0 .12rem .3rem;
-    border: 0;
-    font-size: .72rem;
-  }
-}
 
 @media (min-width: 640px) {
   .galleryTrack { grid-auto-columns: calc((100% - var(--gallery-gap)) / 2); }
@@ -247,6 +191,55 @@
   width: 40%;
   height: auto;
   margin: 38% auto 0;
+}
+
+@media (max-width: 639px) {
+  .gallery { margin-inline: -1rem; }
+
+  .galleryTrack {
+    --gallery-gap: .75rem;
+    grid-auto-columns: 100%;
+    padding-inline: max(15%, (100% - 17rem) / 2);
+    scroll-padding-inline: 0;
+  }
+
+  .galleryItem { scroll-snap-align: center; scroll-snap-stop: always; }
+  .loopPreview { display: block; }
+  .galleryControls, .tileAction { display: none; }
+
+  .tile {
+    align-content: start;
+    padding: 0;
+    border: 0;
+    border-radius: .9rem;
+    background: transparent;
+  }
+
+  .medallion {
+    --poster-color: #f1dacf;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid rgb(116 49 64 / .15);
+    border-radius: .9rem;
+    background: radial-gradient(ellipse at 50% 52%, #fff8ec 0%, transparent 70%),
+      linear-gradient(165deg, #fcf1e4, var(--poster-color));
+  }
+
+  .medallion[data-ceremony="haldi"] { --poster-color: #f2d696; }
+  .medallion[data-ceremony="sangeet"] { --poster-color: #c9d8de; }
+  .medallion[data-ceremony="pellikuturu"] { --poster-color: #d5dfc8; }
+  .medallion[data-ceremony="marriage"] { --poster-color: #eac6c3; }
+  .medallion::before, .medallion::after { content: none; }
+
+  .ceremonyName {
+    inset: 10% .2rem auto;
+    font-size: clamp(.95rem, 14cqw, 2.4rem);
+  }
+
+  .illustration {
+    position: absolute;
+    inset: auto 0 0;
+  }
 }
 
 .dialog {
