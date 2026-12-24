@@ -56,7 +56,6 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
     <section className={styles.save} aria-labelledby="save-the-date">
       <Reveal>
       <div className={styles.saveContent}>
-      <div className={styles.saveOrnament} aria-hidden="true"><span /></div>
       <h2 id="save-the-date" className={styles.saveHeading}>
         <Image
           src="/save-the-date-heading.png"

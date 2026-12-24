@@ -21,28 +21,6 @@
   letter-spacing: -.035em;
 }
 
-.saveOrnament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .625rem;
-}
-
-.saveOrnament::before,
-.saveOrnament::after {
-  width: 2.5rem;
-  height: 1px;
-  background: #b89594;
-  content: "";
-}
-
-.saveOrnament span {
-  width: .45rem;
-  height: .45rem;
-  transform: rotate(45deg);
-  background: #743140;
-}
-
 .calendar {
   width: min(100%, 22rem);
   margin-inline: auto;
