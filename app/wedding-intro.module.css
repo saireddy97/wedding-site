@@ -1,6 +1,7 @@
 .save {
   background-color: #f3ead8;
-  padding: clamp(2.75rem, 7vw, 5.5rem) 1rem;
+  --save-padding: clamp(2.75rem, 7vw, 5.5rem);
+  padding: calc(var(--save-padding) - .75rem) 1rem var(--save-padding);
   background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%);
   background-size: 250% 100%;
   animation: save-shimmer 9s linear infinite;
