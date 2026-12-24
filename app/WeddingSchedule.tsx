@@ -38,7 +38,6 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
           sizes="(max-width: 639px) 70vw, 288px"
           className={art ? styles.illustration : styles.monogram}
         />
-        <span className={styles.mobileTileAction}>View details</span>
       </span>
     );
   });

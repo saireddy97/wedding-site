@@ -24,7 +24,28 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
     if (!list) return;
 
     const mobile = window.matchMedia("(max-width: 639px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timeout: number | undefined;
+    let autoScrollTimer: number | undefined;
+
+    function scheduleAdvance() {
+      window.clearTimeout(autoScrollTimer);
+      if (!mobile.matches || !copies || reducedMotion.matches || document.hidden) return;
+      autoScrollTimer = window.setTimeout(advance, 3000);
+    }
+
+    function advance() {
+      if (!list) return;
+      const bounds = list.getBoundingClientRect();
+      const visibleHeight = Math.min(bounds.bottom, window.innerHeight) - Math.max(0, bounds.top);
+      if (visibleHeight >= bounds.height / 2 && !list.querySelector("dialog[open], :focus-visible, :active")) {
+        const [first, second] = list.children;
+        if (first instanceof HTMLElement && second instanceof HTMLElement) {
+          list.scrollBy({ left: second.offsetLeft - first.offsetLeft, behavior: "smooth" });
+        }
+      }
+      scheduleAdvance();
+    }
 
     function updateEdges() {
       if (!list || mobile.matches) return;
@@ -64,6 +85,7 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
 
     function onScroll() {
       updatePosition();
+      scheduleAdvance();
       if (list && !("onscrollend" in list)) {
         window.clearTimeout(timeout);
         timeout = window.setTimeout(onScrollEnd, 180);
@@ -85,14 +107,24 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
     observer.observe(list);
     list.addEventListener("scroll", onScroll, { passive: true });
     list.addEventListener("scrollend", onScrollEnd);
+    list.addEventListener("pointerdown", scheduleAdvance);
     mobile.addEventListener("change", reset);
+    mobile.addEventListener("change", scheduleAdvance);
+    reducedMotion.addEventListener("change", scheduleAdvance);
+    document.addEventListener("visibilitychange", scheduleAdvance);
     reset();
+    scheduleAdvance();
     return () => {
       observer.disconnect();
       list.removeEventListener("scroll", onScroll);
       list.removeEventListener("scrollend", onScrollEnd);
+      list.removeEventListener("pointerdown", scheduleAdvance);
       mobile.removeEventListener("change", reset);
+      mobile.removeEventListener("change", scheduleAdvance);
+      reducedMotion.removeEventListener("change", scheduleAdvance);
+      document.removeEventListener("visibilitychange", scheduleAdvance);
       window.clearTimeout(timeout);
+      window.clearTimeout(autoScrollTimer);
     };
   }, [copies, count]);
 
