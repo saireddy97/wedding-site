@@ -5,7 +5,8 @@
   --medallion-fill: #f6dfdb;
   --medallion-line: #b97b78;
   --medallion-title: #803c4a;
-  padding: clamp(3.75rem, 8vw, 7rem) 1rem;
+  --schedule-padding: clamp(3.75rem, 8vw, 7rem);
+  padding: var(--schedule-padding) 1rem;
   background: var(--schedule-paper);
   color: var(--schedule-maroon);
 }
@@ -123,6 +124,10 @@
 
 @media (min-width: 640px) {
   .galleryTrack { grid-auto-columns: calc((100% - var(--gallery-gap)) / 2); }
+}
+
+@media (min-width: 768px) {
+  .schedule { padding-top: calc(var(--schedule-padding) - 2.25rem); }
 }
 
 @media (min-width: 960px) {
