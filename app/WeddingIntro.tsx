@@ -145,19 +145,16 @@ export function OurStory() {
             <h3 className="font-display">Two People, One Beautiful Journey</h3>
           </div>
           <div className={styles.storyBody}>
-            <div className={styles.storyText}>
-              From unexpected conversations to a love that just felt right, our story is a reminder that the best things in life aren’t planned — they just{" "}
-              <div className={styles.storyEnding}>
-                <span>happen.</span>
-                <details className={styles.storyDetails}>
-                  <summary>
-                    <span>Read more</span>
-                    <span>Read less</span>
-                    <span aria-hidden="true">→</span>
-                  </summary>
-                </details>
-              </div>
-            </div>
+            <p className={styles.storyText}>
+              From unexpected conversations to a love that just felt right, our story is a reminder that the best things in life aren’t planned — they just happen.
+            </p>
+            <details className={styles.storyDetails}>
+              <summary>
+                <span>Read more</span>
+                <span>Read less</span>
+                <span aria-hidden="true">→</span>
+              </summary>
+            </details>
           </div>
         </div>
       </Reveal>
