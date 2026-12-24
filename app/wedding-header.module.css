@@ -1,7 +1,7 @@
 .header {
   position: relative;
   z-index: 1;
-  background: #98394d;
+  background: #a84a5e;
   color: var(--cream);
   border-bottom: 1px solid rgb(184 137 47 / .45);
 }
