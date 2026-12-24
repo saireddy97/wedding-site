@@ -1,5 +1,5 @@
 .footer {
-  background: var(--maroon);
+  background: #743140;
   color: var(--cream);
   border-top: 1px solid rgb(184 137 47 / .45);
   padding: clamp(1.5rem, 3.5vw, 2rem) clamp(1.25rem, 4vw, 2.5rem);
