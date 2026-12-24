@@ -63,7 +63,6 @@
 
 .galleryTrack::-webkit-scrollbar { display: none; }
 .galleryItem { min-width: 0; scroll-snap-align: start; }
-.loopPreview { display: none; }
 
 .galleryControls {
   display: flex;
@@ -205,17 +204,16 @@
   .gallery { margin-inline: -1rem; }
 
   .galleryTrack {
-    --gallery-gap: .75rem;
+    --gallery-gap: 1rem;
     grid-auto-columns: 100%;
-    padding-inline: max(15%, (100% - 17rem) / 2);
-    scroll-padding-inline: 0;
+    padding-inline: 1rem 15%;
+    scroll-padding-inline: 1rem 15%;
   }
 
-  .galleryItem { scroll-snap-align: center; scroll-snap-stop: always; }
-  .loopPreview { display: block; }
-  .galleryControls, .tileAction { display: none; }
+  .galleryItem { scroll-snap-stop: always; }
+  .galleryControls { display: none; }
 
-  .galleryItem[data-centered="true"] .tile {
+  .galleryItem[data-active="true"] .tile {
     transform: translateY(-3px);
     border-color: rgb(116 49 64 / .48);
     box-shadow: 0 5px 10px rgb(116 49 64 / .14);

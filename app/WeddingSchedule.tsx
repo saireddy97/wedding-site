@@ -22,26 +22,6 @@ function ceremonyTitle(event: PreludeEvent) {
 }
 
 export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] }) {
-  const previews = events.map((event) => {
-    const art = ceremonyArt[event.id];
-    return (
-      <span className={styles.medallion} aria-hidden="true">
-        <span className={`font-script ${styles.ceremonyName}`}>
-          {ceremonyTitle(event)}
-        </span>
-        <Image
-          src={art ?? "/wedding-monogram.png"}
-          alt=""
-          draggable={false}
-          width={560}
-          height={art ? 626 : 560}
-          sizes="(max-width: 639px) 70vw, 288px"
-          className={art ? styles.illustration : styles.monogram}
-        />
-      </span>
-    );
-  });
-
   return (
     <section className={styles.schedule} aria-labelledby="wedding-schedule">
       <Reveal>
@@ -52,9 +32,26 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
 
       {events.length ? (
         <Reveal delay={0.1}>
-          <ScheduleGallery previews={previews}>
-            {events.map((event, index) => {
+          <ScheduleGallery>
+            {events.map((event) => {
               const invite = INVITE_IMAGES[event.id];
+              const art = ceremonyArt[event.id];
+              const illustration = (
+                <span className={styles.medallion} aria-hidden="true">
+                  <span className={`font-script ${styles.ceremonyName}`}>
+                    {ceremonyTitle(event)}
+                  </span>
+                  <Image
+                    src={art ?? "/wedding-monogram.png"}
+                    alt=""
+                    draggable={false}
+                    width={560}
+                    height={art ? 626 : 560}
+                    sizes="(max-width: 639px) 85vw, 288px"
+                    className={art ? styles.illustration : styles.monogram}
+                  />
+                </span>
+              );
               return (
                 <Fragment key={event.id}>
                   {invite ? (
@@ -65,12 +62,12 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
                       calendarUrl={eventCalendarUrl(event)}
                       directionsUrl={eventDirectionsUrl(event)}
                     >
-                      {previews[index]}
+                      {illustration}
                       <span className={styles.tileAction} aria-hidden="true">View invitation <span>↗</span></span>
                     </ScheduleInvitation>
                   ) : (
                     <Link href={`/events/${event.id}`} className={styles.tile} aria-label={`Open ${event.title} details`}>
-                      {previews[index]}
+                      {illustration}
                       <span className={styles.tileAction} aria-hidden="true">View details <span>↗</span></span>
                     </Link>
                   )}
