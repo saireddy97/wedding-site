@@ -298,6 +298,20 @@
   background: #b89594;
 }
 
+.saveNote {
+  max-width: 30rem;
+  margin: 2.25rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--maroon);
+}
+
+.saveSignoff {
+  display: block;
+  margin-top: .6rem;
+}
+
 .saveImage {
   display: block;
   flex: 0 1 auto;

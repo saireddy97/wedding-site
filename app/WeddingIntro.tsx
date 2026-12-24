@@ -136,6 +136,11 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
           ) : null}
         </div>
       ) : null}
+      <p className={styles.saveNote}>
+        We look forward to celebrating this special occasion with you and your family.
+        <span className={styles.saveSignoff}>With Love.</span>
+        <span className={styles.saveSignoff}>Sai &amp; Harshitha</span>
+      </p>
       </Reveal>
     </section>
   );
