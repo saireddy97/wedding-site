@@ -1,6 +1,7 @@
 .footer {
-  background: #a84a5e;
-  color: var(--cream);
+  background: #efe3cc;
+  color: #643440;
+  border-top: 1px solid rgb(184 137 47 / .45);
   padding: clamp(2.5rem, 6vw, 3.5rem) 1.5rem clamp(2.25rem, 5vw, 3rem);
   text-align: center;
 }
@@ -11,7 +12,7 @@
   line-height: 1.1;
 }
 
-.names i { color: #e7c98a; }
+.names i { color: #8c6a24; }
 
 .date {
   margin: .9rem 0 0;
@@ -19,5 +20,5 @@
   font-weight: 600;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: #f3dcdc;
+  color: #7a4a55;
 }
