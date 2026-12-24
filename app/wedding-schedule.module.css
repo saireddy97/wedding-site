@@ -155,7 +155,7 @@
 .medallion::before,
 .medallion::after {
   position: absolute;
-  top: calc(1.92% + var(--circle-top-offset, 0px));
+  top: 1.92%;
   left: 50%;
   width: 92.86%;
   aspect-ratio: 1;
@@ -167,7 +167,7 @@
 }
 
 .medallion::after {
-  top: calc(3.04% + var(--circle-top-offset, 0px));
+  top: 3.04%;
   width: 90.36%;
   border-width: max(.5px, .18cqw);
   background: transparent;
@@ -215,43 +215,10 @@
   .loopPreview { display: block; }
   .galleryControls, .tileAction { display: none; }
 
-  .tile {
-    align-content: start;
-    padding: 0;
-    border: 0;
-    border-radius: .9rem;
-    background: transparent;
-  }
-
-  .medallion {
-    --circle-top-offset: .625rem;
-    aspect-ratio: 7 / 9;
-    overflow: hidden;
-    border: 1px solid rgb(116 49 64 / .15);
-    border-radius: .9rem;
-    background: var(--tile-paper);
-  }
-
-  .galleryItem[data-centered="true"] .medallion {
+  .galleryItem[data-centered="true"] .tile {
     transform: translateY(-3px);
     border-color: rgb(116 49 64 / .48);
     box-shadow: 0 5px 10px rgb(116 49 64 / .14);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .medallion { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-  }
-
-  .ceremonyName {
-    inset: calc(13% + var(--circle-top-offset)) .2rem auto;
-    font-size: clamp(.95rem, 14cqw, 2.4rem);
-  }
-
-  .illustration {
-    position: absolute;
-    inset: auto 0 .8rem;
-    width: 96%;
-    margin-inline: auto;
   }
 }
 
@@ -342,7 +309,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .galleryTrack { scroll-behavior: smooth; }
-  .tile, .illustration, .tileAction span { transition: transform .26s ease, border-color .26s ease; }
+  .tile { transition: transform .26s ease, border-color .26s ease, box-shadow .26s ease; }
+  .illustration, .tileAction span { transition: transform .26s ease; }
   .tile:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--medallion-line); }
   .tile:is(:hover, :focus-visible) .illustration { transform: translateY(-2px); }
   .tile:is(:hover, :focus-visible) .tileAction span { transform: translate(2px, -2px); }
