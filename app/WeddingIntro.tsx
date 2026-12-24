@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { PreludeEvent } from "../lib/prelude-types";
-import { eventAppleCalendarUrl, eventCalendarUrl } from "../lib/wedding-links";
+import { eventCalendarUrl, eventDirectionsUrl } from "../lib/wedding-links";
 import { ceremonyStart } from "../lib/wedding-time";
 import { Countdown } from "./HomeExtras";
 import { Reveal } from "./events/Reveal";
@@ -38,7 +38,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
   const start = weddingDate ? ceremonyStart(marriage?.date, marriage?.time) : null;
   const time = start?.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
   const calendarUrl = marriage && weddingDate ? eventCalendarUrl(marriage) : null;
-  const appleCalendarUrl = marriage && weddingDate ? eventAppleCalendarUrl(marriage) : null;
+  const directionsUrl = marriage ? eventDirectionsUrl(marriage) : null;
 
   let monthLabel = "";
   let week: { day: number; isWedding: boolean }[] = [];
@@ -90,6 +90,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
               {time ? <p className={styles.calTime}><span aria-hidden="true">🕥</span> {time}</p> : null}
             </div>
           ) : <p>Wedding date to be announced</p>}
+          {marriage?.venue ? <p className={styles.venue}>{marriage.venue}</p> : null}
         </div>
 
         {countdownTarget ? (
@@ -99,21 +100,26 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
         ) : null}
       </div>
       </div>
-      {calendarUrl && appleCalendarUrl ? (
-        <div className={styles.calendarActions} role="group" aria-label="Add to calendar">
-          <a className={styles.calendarLink} href={calendarUrl} target="_blank" rel="noopener noreferrer">
+      {calendarUrl || directionsUrl ? (
+        <div className={styles.calendarActions} role="group" aria-label="Wedding links">
+          {calendarUrl ? (
+            <a className={styles.calendarLink} href={calendarUrl} target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.calendarIcon}>
                 <rect x="3" y="4" width="18" height="17" rx="2" />
                 <path d="M3 10h18M8 2v4M16 2v4" />
               </svg>
               Google Calendar
             </a>
-          <a className={styles.calendarLink} href={appleCalendarUrl} download="sai-and-harshitha-wedding.ics">
+          ) : null}
+          {directionsUrl ? (
+            <a className={styles.calendarLink} href={directionsUrl} target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.calendarIcon}>
-                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                <path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
               </svg>
-              Apple / Outlook
+              Get directions
             </a>
+          ) : null}
         </div>
       ) : null}
       </Reveal>
