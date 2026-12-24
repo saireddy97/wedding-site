@@ -11,6 +11,7 @@ export type PreludeEvent = {
   date: string | null; // YYYY-MM-DD, null = to be announced
   time: string;
   venue: string;
+  venueLabel?: string;
   details: string;
   dressCode: string;
   locationUrl: string; // https link, e.g. a Google Maps link

@@ -60,6 +60,7 @@ const EVENTS: PreludeEvent[] = [
     date: "2027-02-21",
     time: "10:30 AM",
     venue: "LV Convention, Suchitra Rd, Beside Spring Fields Colony, Hyderabad",
+    venueLabel: "LV Convention, Suchitra Rd, Hyderabad",
     details: "",
     dressCode: "",
     locationUrl: "",

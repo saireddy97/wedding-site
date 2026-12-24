@@ -384,8 +384,9 @@
 
 .venue {
   max-width: 40ch;
-  margin: .65rem auto 0;
-  font-size: clamp(.9rem, 1.6vw, 1rem);
+  margin: 1rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   line-height: 1.5;
   text-wrap: balance;
 }

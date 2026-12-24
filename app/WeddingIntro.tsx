@@ -39,6 +39,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
   const time = start?.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
   const calendarUrl = marriage && weddingDate ? eventCalendarUrl(marriage) : null;
   const directionsUrl = marriage ? eventDirectionsUrl(marriage) : null;
+  const venue = marriage?.venueLabel || marriage?.venue;
 
   let monthLabel = "";
   let week: { day: number; isWedding: boolean }[] = [];
@@ -90,7 +91,6 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
               {time ? <p className={styles.calTime}><span aria-hidden="true">🕥</span> {time}</p> : null}
             </div>
           ) : <p>Wedding date to be announced</p>}
-          {marriage?.venue ? <p className={styles.venue}>{marriage.venue}</p> : null}
         </div>
 
         {countdownTarget ? (
@@ -99,6 +99,7 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
           </div>
         ) : null}
       </div>
+      {venue ? <p className={styles.venue}>{venue}</p> : null}
       </div>
       {calendarUrl || directionsUrl ? (
         <div className={styles.calendarActions} role="group" aria-label="Wedding links">
