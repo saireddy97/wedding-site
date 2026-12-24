@@ -5,6 +5,7 @@ import { ceremonyStart } from "../lib/wedding-time";
 import { Countdown } from "./HomeExtras";
 import { Reveal } from "./events/Reveal";
 import styles from "./wedding-intro.module.css";
+import headingStyles from "./wedding-schedule.module.css";
 
 const weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DAY_MS = 86_400_000;
@@ -125,6 +126,12 @@ export function OurStory() {
   return (
     <section className={styles.story} aria-labelledby="our-story">
       <Reveal>
+        <header className={headingStyles.heading}>
+          <div className={headingStyles.ornament} aria-hidden="true"><span /></div>
+          <h2 id="our-story" className="font-display">Our Story</h2>
+        </header>
+      </Reveal>
+      <Reveal>
         <div className={styles.storyLayout}>
           <div className={styles.storyPhoto}>
             <Image
@@ -132,12 +139,13 @@ export function OurStory() {
               alt="Sai and Harshitha at their engagement"
               width={1700}
               height={1133}
-              sizes="(max-width: 767px) calc(100vw - 3rem), 432px"
+              sizes="(max-width: 767px) min(80vw, 320px), 324px"
             />
           </div>
-          <div>
-            <p className={styles.storyKicker}>Our Story</p>
-            <h2 id="our-story" className="font-display">Two People, One Beautiful Journey</h2>
+          <div className={styles.storyTitle}>
+            <h3 className="font-display">Two People, One Beautiful Journey</h3>
+          </div>
+          <div className={styles.storyBody}>
             <p className={styles.storyText}>
               From unexpected conversations to a love that just felt right, our story is a reminder that the best things in life aren’t planned — they just happen.
             </p>
@@ -147,9 +155,6 @@ export function OurStory() {
                 <span>Read less</span>
                 <span aria-hidden="true">→</span>
               </summary>
-              <p>
-                Our engagement marked the beginning of a new chapter together. Now we’re looking forward to our wedding day and to celebrating it with the people who mean the most to us.
-              </p>
             </details>
           </div>
         </div>

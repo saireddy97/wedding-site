@@ -142,7 +142,7 @@
 .storyLayout {
   display: grid;
   align-items: center;
-  gap: clamp(2.25rem, 7vw, 6.5rem);
+  gap: 1.6rem;
   max-width: 59rem;
   margin-inline: auto;
   text-align: left;
@@ -151,7 +151,7 @@
 .storyPhoto {
   position: relative;
   isolation: isolate;
-  width: min(100%, 27rem);
+  width: min(85%, 20rem);
   margin-inline: auto;
   padding: .5rem .5rem 1.05rem;
   transform: rotate(-4deg);
@@ -180,15 +180,7 @@
   object-position: 33% center;
 }
 
-.storyKicker {
-  margin-bottom: .65rem;
-  font-size: .68rem;
-  font-weight: 600;
-  letter-spacing: .205em;
-  text-transform: uppercase;
-}
-
-.story h2 {
+.storyTitle h3 {
   color: #482d32;
   font-size: clamp(2.05rem, 3.5vw, 2.9rem);
   font-weight: 500;
@@ -231,7 +223,21 @@
 .storyDetails p { margin-top: .35rem; }
 
 @media (min-width: 768px) {
-  .storyLayout { grid-template-columns: 1.08fr .92fr; }
+  .storyLayout {
+    grid-template-columns: 1.08fr .92fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      "photo ."
+      "photo title"
+      "photo body"
+      "photo .";
+    column-gap: clamp(2.25rem, 7vw, 6.5rem);
+    row-gap: 0;
+  }
+
+  .storyPhoto { grid-area: photo; width: min(75%, 20.25rem); }
+  .storyTitle { grid-area: title; }
+  .storyBody { grid-area: body; }
 }
 
 .dateRow {
