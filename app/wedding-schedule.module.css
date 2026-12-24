@@ -204,13 +204,16 @@
   .gallery { margin-inline: -1rem; }
 
   .galleryTrack {
-    --gallery-gap: 1rem;
+    --gallery-gap: .75rem;
     grid-auto-columns: 100%;
-    padding-inline: 1rem 15%;
-    scroll-padding-inline: 1rem 15%;
+    padding-inline: 15%;
+    scroll-padding-inline: 0;
   }
 
-  .galleryItem { scroll-snap-stop: always; }
+  .galleryItem {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
   .galleryControls { display: none; }
 
   .galleryItem[data-active="true"] .tile {
