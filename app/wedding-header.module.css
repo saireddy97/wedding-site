@@ -1,9 +1,9 @@
 .header {
   position: relative;
   z-index: 1;
-  background: #faf4e8;
-  color: #643440;
-  border-bottom: 1px solid rgb(116 49 64 / .18);
+  background: var(--maroon);
+  color: var(--cream);
+  border-bottom: 1px solid rgb(184 137 47 / .45);
 }
 
 .inner {
@@ -23,6 +23,10 @@
   place-items: center;
 }
 
+.brand img {
+  filter: brightness(0) invert(1);
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -40,6 +44,7 @@
 
 .nav a:hover,
 .nav a[aria-current="page"] {
+  color: #e7c98a;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .4em;
