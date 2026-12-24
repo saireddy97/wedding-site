@@ -194,6 +194,8 @@
 }
 
 @media (max-width: 639px) {
+  .schedule { padding-top: 3rem; }
+
   .gallery { margin-inline: -1rem; }
 
   .galleryTrack {
