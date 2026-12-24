@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { PreludeEvent } from "../lib/prelude-types";
 import { eventCalendarUrl, eventDirectionsUrl } from "../lib/wedding-links";
 import { ceremonyStart } from "../lib/wedding-time";
@@ -140,6 +141,38 @@ export function SaveTheDate({ marriage, countdownTarget }: { marriage?: PreludeE
   );
 }
 
+export function StoryContent({ showMore = true }: { showMore?: boolean }) {
+  return (
+    <Reveal>
+      <div className={styles.storyLayout}>
+        <div className={styles.storyPhoto}>
+          <Image
+            src="/wedding-engagement.webp"
+            alt="Sai and Harshitha at their engagement"
+            width={1700}
+            height={1133}
+            sizes="(max-width: 767px) min(80vw, 320px), 324px"
+          />
+        </div>
+        <div className={styles.storyTitle}>
+          <h3 className="font-display">Two People, One Beautiful Journey</h3>
+        </div>
+        <div className={styles.storyBody}>
+          <p className={styles.storyText}>
+            From unexpected conversations to a love that just felt right, our story is a reminder that the best things in life aren’t planned — they just happen.
+          </p>
+          {showMore ? (
+            <Link href="/our-story" className={styles.storyMore}>
+              <span>Read more</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ) : null}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
 export function OurStory() {
   return (
     <section className={styles.story} aria-labelledby="our-story">
@@ -148,34 +181,7 @@ export function OurStory() {
           <h2 id="our-story" className="font-display">Our Story</h2>
         </header>
       </Reveal>
-      <Reveal>
-        <div className={styles.storyLayout}>
-          <div className={styles.storyPhoto}>
-            <Image
-              src="/wedding-engagement.webp"
-              alt="Sai and Harshitha at their engagement"
-              width={1700}
-              height={1133}
-              sizes="(max-width: 767px) min(80vw, 320px), 324px"
-            />
-          </div>
-          <div className={styles.storyTitle}>
-            <h3 className="font-display">Two People, One Beautiful Journey</h3>
-          </div>
-          <div className={styles.storyBody}>
-            <p className={styles.storyText}>
-              From unexpected conversations to a love that just felt right, our story is a reminder that the best things in life aren’t planned — they just happen.
-            </p>
-            <details className={styles.storyDetails}>
-              <summary>
-                <span>Read more</span>
-                <span>Read less</span>
-                <span aria-hidden="true">→</span>
-              </summary>
-            </details>
-          </div>
-        </div>
-      </Reveal>
+      <StoryContent />
     </section>
   );
 }
