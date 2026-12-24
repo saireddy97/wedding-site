@@ -149,7 +149,7 @@
 .medallion::before,
 .medallion::after {
   position: absolute;
-  top: 1.92%;
+  top: calc(1.92% + var(--circle-top-offset, 0px));
   left: 50%;
   width: 92.86%;
   aspect-ratio: 1;
@@ -161,7 +161,7 @@
 }
 
 .medallion::after {
-  top: 3.04%;
+  top: calc(3.04% + var(--circle-top-offset, 0px));
   width: 90.36%;
   border-width: max(.5px, .18cqw);
   background: transparent;
@@ -219,7 +219,8 @@
 
   .medallion {
     --poster-color: #f1dacf;
-    aspect-ratio: 4 / 5;
+    --circle-top-offset: .625rem;
+    aspect-ratio: 7 / 9;
     overflow: hidden;
     border: 1px solid rgb(116 49 64 / .15);
     border-radius: .9rem;
@@ -243,7 +244,7 @@
   .medallion[data-ceremony="marriage"] { --poster-color: #eac6c3; }
 
   .ceremonyName {
-    inset: 13% .2rem auto;
+    inset: calc(13% + var(--circle-top-offset)) .2rem auto;
     font-size: clamp(.95rem, 14cqw, 2.4rem);
   }
 
