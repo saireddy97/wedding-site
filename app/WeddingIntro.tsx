@@ -127,7 +127,6 @@ export function OurStory() {
     <section className={styles.story} aria-labelledby="our-story">
       <Reveal>
         <header className={headingStyles.heading}>
-          <div className={headingStyles.ornament} aria-hidden="true"><span /></div>
           <h2 id="our-story" className="font-display">Our Story</h2>
         </header>
       </Reveal>

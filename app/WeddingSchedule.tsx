@@ -26,7 +26,6 @@ export function WeddingSchedule({ events }: { events: readonly PreludeEvent[] })
     <section className={styles.schedule} aria-labelledby="wedding-schedule">
       <Reveal>
         <header className={styles.heading}>
-          <div className={styles.ornament} aria-hidden="true"><span /></div>
           <h2 id="wedding-schedule" className="font-display">Events</h2>
         </header>
       </Reveal>
