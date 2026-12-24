@@ -41,8 +41,8 @@
 }
 
 .together {
-  font-family: var(--font-script), cursive;
-  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  font-family: var(--font-pinyon), cursive;
+  font-size: clamp(2.3rem, 3.8vw, 3.7rem);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: normal;
