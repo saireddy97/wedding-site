@@ -12,10 +12,10 @@
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
-  min-height: calc(4.25rem - 1px);
+  height: 49px;
   max-width: 80rem;
   margin-inline: auto;
-  padding: .5rem clamp(1rem, 4vw, 3.5rem);
+  padding: 0 clamp(1rem, 4vw, 3.5rem);
 }
 
 .brand {
