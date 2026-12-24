@@ -8,6 +8,7 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
   const [edges, setEdges] = useState({ start: true, end: true });
   const count = previews.length;
   const copies = count > 1 ? 2 : 0;
+  const [centeredCard, setCenteredCard] = useState(copies);
 
   function centerCard(card: Element | undefined) {
     const list = gallery.current;
@@ -32,27 +33,40 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
       setEdges((previous) => previous.start === start && previous.end === end ? previous : { start, end });
     }
 
-    function wrap() {
+    function updateCenteredCard(wrap = false) {
       if (!list || !mobile.matches || !copies) return;
-      const first = list.children[copies];
-      const second = list.children[copies + 1];
+      const [first, second] = list.children;
       if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return;
       const step = second.offsetLeft - first.offsetLeft;
       if (step <= 0) return;
 
       const firstCenter = first.offsetLeft - (list.clientWidth - first.offsetWidth) / 2;
-      const index = Math.round((list.scrollLeft - firstCenter) / step);
-      if (index >= 0 && index < count) return;
+      const nearest = Math.round((list.scrollLeft - firstCenter) / step);
+      const index = Math.min(list.children.length - 1, Math.max(0, nearest));
+      const inPreview = index < copies || index >= copies + count;
+      if (wrap && inPreview) {
+        const wrapped = copies + (index - copies + count) % count;
+        centerCard(list.children[wrapped]);
+        setCenteredCard(wrapped);
+      } else {
+        setCenteredCard(index);
+      }
+    }
 
-      const wrappedIndex = (index + count) % count;
-      centerCard(list.children[copies + wrappedIndex]);
+    function onScrollEnd() {
+      updateCenteredCard(true);
+    }
+
+    function updatePosition() {
+      updateEdges();
+      updateCenteredCard();
     }
 
     function onScroll() {
-      updateEdges();
+      updatePosition();
       if (list && !("onscrollend" in list)) {
         window.clearTimeout(timeout);
-        timeout = window.setTimeout(wrap, 180);
+        timeout = window.setTimeout(onScrollEnd, 180);
       }
     }
 
@@ -60,22 +74,23 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
       if (!list) return;
       if (mobile.matches) {
         centerCard(list.children[copies]);
+        setCenteredCard(copies);
       } else {
         list.scrollTo({ left: 0, behavior: "instant" });
         updateEdges();
       }
     }
 
-    const observer = new ResizeObserver(updateEdges);
+    const observer = new ResizeObserver(updatePosition);
     observer.observe(list);
     list.addEventListener("scroll", onScroll, { passive: true });
-    list.addEventListener("scrollend", wrap);
+    list.addEventListener("scrollend", onScrollEnd);
     mobile.addEventListener("change", reset);
     reset();
     return () => {
       observer.disconnect();
       list.removeEventListener("scroll", onScroll);
-      list.removeEventListener("scrollend", wrap);
+      list.removeEventListener("scrollend", onScrollEnd);
       mobile.removeEventListener("change", reset);
       window.clearTimeout(timeout);
     };
@@ -92,7 +107,12 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
 
   function renderPreview(index: number, key: number) {
     return (
-      <li key={key} className={`${styles.galleryItem} ${styles.loopPreview}`} aria-hidden="true">
+      <li
+        key={key}
+        className={`${styles.galleryItem} ${styles.loopPreview}`}
+        data-centered={key + copies === centeredCard}
+        aria-hidden="true"
+      >
         <button
           type="button"
           tabIndex={-1}
@@ -116,7 +136,11 @@ export function ScheduleGallery({ children, previews }: { children: ReactNode; p
     <div className={styles.gallery}>
       <ol ref={gallery} role="list" className={styles.galleryTrack}>
         {copies > 0 && [count - 2, count - 1].map((index) => renderPreview(index, index - count))}
-        {Children.map(children, (child) => <li className={styles.galleryItem}>{child}</li>)}
+        {Children.map(children, (child, index) => (
+          <li className={styles.galleryItem} data-centered={index + copies === centeredCard}>
+            {child}
+          </li>
+        ))}
         {copies > 0 && [0, 1].map((index) => renderPreview(index, index + count))}
       </ol>
       {count > 1 && (

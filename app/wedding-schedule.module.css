@@ -227,6 +227,16 @@
       linear-gradient(165deg, #fcf1e4, var(--poster-color));
   }
 
+  .galleryItem[data-centered="true"] .medallion {
+    transform: translateY(-3px);
+    border-color: rgb(116 49 64 / .48);
+    box-shadow: 0 5px 10px rgb(116 49 64 / .14);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .medallion { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  }
+
   .medallion[data-ceremony="haldi"] { --poster-color: #f2d696; }
   .medallion[data-ceremony="sangeet"] { --poster-color: #c9d8de; }
   .medallion[data-ceremony="pellikuturu"] { --poster-color: #d5dfc8; }
