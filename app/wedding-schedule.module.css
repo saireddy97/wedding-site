@@ -120,6 +120,7 @@
 }
 
 .tileAction span { font-size: .9rem; }
+.mobileTileAction { display: none; }
 
 @media (min-width: 640px) {
   .galleryTrack { grid-auto-columns: calc((100% - var(--gallery-gap)) / 2); }
@@ -219,7 +220,7 @@
 
   .medallion {
     --poster-color: #f1dacf;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     border: 1px solid rgb(116 49 64 / .15);
     border-radius: .9rem;
@@ -249,7 +250,21 @@
 
   .illustration {
     position: absolute;
-    inset: auto 0 0;
+    inset: auto 0 2.15rem;
+    width: 96%;
+    margin-inline: auto;
+  }
+
+  .mobileTileAction {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 .65rem;
+    display: block;
+    color: var(--schedule-maroon);
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
   }
 }
 
