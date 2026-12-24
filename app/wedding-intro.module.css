@@ -222,6 +222,57 @@
 .storyDetails[open] summary span:last-child { transform: rotate(90deg); }
 .storyDetails p { margin-top: .35rem; }
 
+@media (max-width: 767px) {
+  .story {
+    padding: clamp(2.35rem, 8vw, 3.25rem) 1rem;
+  }
+
+  .storyLayout {
+    width: min(100%, 24rem);
+    gap: .9rem;
+    padding: 1.2rem clamp(1rem, 4vw, 1.5rem) .7rem;
+    border: 1px solid #e5cec1;
+    border-radius: 1.125rem;
+    background: #fff9ef;
+  }
+
+  .storyPhoto {
+    width: min(100%, 17.5rem);
+    padding: .35rem .35rem .65rem;
+    transform: rotate(-2deg);
+    box-shadow: 0 6px 14px rgb(74 45 34 / .10);
+  }
+
+  .storyPhoto::before {
+    top: -.45rem;
+    width: 3.15rem;
+    height: 1rem;
+  }
+
+  .storyPhoto img { aspect-ratio: 3 / 2; }
+
+  .storyTitle h3 {
+    max-width: 16ch;
+    margin: .2rem auto 0;
+    font-size: clamp(1.85rem, 7vw, 2.3rem);
+    line-height: 1.06;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .storyText {
+    margin-top: 0;
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+
+  .storyDetails {
+    margin-top: .7rem;
+    border-top: 1px solid #ead9ce;
+  }
+}
+
+
 @media (min-width: 768px) {
   .storyLayout {
     grid-template-columns: 1.08fr .92fr;
