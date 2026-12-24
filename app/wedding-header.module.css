@@ -1,9 +1,10 @@
 .header {
   position: relative;
   z-index: 1;
-  background: #efe3cc;
+  background: #ead7b7;
   color: #643440;
   border-bottom: 1px solid rgb(184 137 47 / .45);
+  box-shadow: 0 2px 12px rgb(122 31 43 / .12);
 }
 
 .inner {
