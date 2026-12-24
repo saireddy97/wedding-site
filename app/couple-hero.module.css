@@ -1,6 +1,6 @@
 .hero {
   background: #faf4e8;
-  color: #35242a;
+  color: #7a1f2b;
 }
 
 .feature {
@@ -56,7 +56,7 @@
   font-weight: 400;
   letter-spacing: .24em;
   text-transform: uppercase;
-  color: #83434f;
+  color: #7a1f2b;
 }
 
 .names {
@@ -67,12 +67,12 @@
   letter-spacing: -.035em;
 }
 
-.names i { color: #83434f; font-weight: 400; }
+.names i { color: #7a1f2b; font-weight: 400; }
 
 .weddingDay {
   display: block;
   margin-top: .4rem;
-  color: #83434f;
+  color: #7a1f2b;
   font-size: clamp(1.18rem, 2.1vw, 1.65rem);
   line-height: 1.2;
   letter-spacing: .17em;
@@ -173,7 +173,7 @@
   gap: .3rem;
 }
 
-.unit + .unit { border-inline-start: 1px solid rgb(116 49 64 / .2); }
+.unit + .unit { border-inline-start: 1px solid rgb(122 31 43 / .2); }
 
 .unit dt {
   font-size: .625rem;

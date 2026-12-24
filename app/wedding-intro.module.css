@@ -2,7 +2,7 @@
   background-color: #faf4e8;
   --save-padding: clamp(2.75rem, 7vw, 5.5rem);
   padding: calc(var(--save-padding) - .75rem) 1rem var(--save-padding);
-  color: #743140;
+  color: #7a1f2b;
   text-align: center;
 }
 
@@ -114,7 +114,7 @@
 .story {
   padding: clamp(3.3rem, 8vw, 7.5rem) 1.5rem;
   background: #faf4e8;
-  color: #743140;
+  color: #7a1f2b;
 }
 
 .storyLayout {
@@ -181,7 +181,7 @@
   min-height: 2.75rem;
   margin-top: 1.05rem;
   padding-block: .25rem;
-  color: #743140;
+  color: #7a1f2b;
   font-size: .72rem;
   font-weight: 600;
   letter-spacing: .1em;
@@ -192,7 +192,7 @@
 .storyMore span:first-child { text-decoration: underline; text-underline-offset: .45em; }
 .storyMore:hover span:last-child { transform: translateX(3px); }
 .storyMore span:last-child { transition: transform .2s ease; }
-.storyMore:focus-visible { outline: 2px solid #743140; outline-offset: 4px; }
+.storyMore:focus-visible { outline: 2px solid #7a1f2b; outline-offset: 4px; }
 
 @media (max-width: 767px) {
   .story {
@@ -267,7 +267,7 @@
   flex-wrap: wrap;
   gap: clamp(.8rem, 3vw, 1.6rem);
   margin-top: 1.25rem;
-  color: #743140;
+  color: #7a1f2b;
 }
 
 .weekday,

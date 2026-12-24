@@ -1,6 +1,6 @@
 .footer {
   background: #efe3cc;
-  color: #643440;
+  color: #7a1f2b;
   border-top: 1px solid rgb(184 137 47 / .45);
   padding: clamp(1.75rem, 4vw, 2.25rem) 1.5rem clamp(1.75rem, 4vw, 2.25rem);
   text-align: center;
@@ -36,7 +36,7 @@
   min-height: 2.5rem;
   font-size: .85rem;
   font-weight: 500;
-  color: #643440;
+  color: #7a1f2b;
   text-decoration: none;
 }
 

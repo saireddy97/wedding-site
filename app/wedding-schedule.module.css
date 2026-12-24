@@ -1,7 +1,7 @@
 .schedule {
   --schedule-paper: #faf4e8;
   --tile-paper: #fff9f0;
-  --schedule-maroon: #743140;
+  --schedule-maroon: var(--maroon);
   --schedule-line: #b89594;
   --medallion-fill: #f6dfdb;
   --medallion-line: #b97b78;
@@ -19,7 +19,7 @@
   gap: clamp(.75rem, 3vw, 1.75rem);
   margin: 0 auto clamp(1.65rem, 4vw, 2.8rem);
   text-align: center;
-  color: #6c3441;
+  color: #7a1f2b;
 }
 
 .heading h1,
@@ -219,8 +219,8 @@
 
   .galleryItem[data-active="true"] .tile {
     transform: translateY(-3px);
-    border-color: rgb(116 49 64 / .48);
-    box-shadow: 0 5px 10px rgb(116 49 64 / .14);
+    border-color: rgb(122 31 43 / .48);
+    box-shadow: 0 5px 10px rgb(122 31 43 / .14);
   }
 }
 
