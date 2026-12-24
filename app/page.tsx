@@ -18,9 +18,9 @@ export default function Home() {
         {countdownTarget ? <MobileWeddingCountdown target={countdownTarget} /> : null}
         <OurStory />
 
-        <WeddingSchedule events={publicEvents} />
-
         <SaveTheDate marriage={marriage} countdownTarget={countdownTarget} />
+
+        <WeddingSchedule events={publicEvents} />
       </main>
     </>
   );
